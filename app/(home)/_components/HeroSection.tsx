@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { normalizeImageToJpeg } from "@/lib/utils";
 
 export default function HeroSection() {
+  
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
