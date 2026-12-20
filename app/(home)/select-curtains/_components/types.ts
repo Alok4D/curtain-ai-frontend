@@ -8,5 +8,9 @@ export interface CurtainItem {
   display_image_url: string;
   category?: string;
   material?: string;
+  fabric?: string;
+  opacity?: string;
+  colors?: string[];
+  matchPercentage?: number;
+  specialistNote?: string;
 }
-

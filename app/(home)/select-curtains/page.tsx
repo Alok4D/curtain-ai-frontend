@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { normalizeImageToJpeg } from "@/lib/utils";
 import curtainData from "@/data/curtains.json";
@@ -26,56 +26,61 @@ export default function SelectCurtainsPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [activeTab, setActiveTab] = useState<TabType>("curtains");
+  const [searchTerm, setSearchTerm] = useState("");
   const [uploadedImageUrl, setUploadedImageUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [recommendationData, setRecommendationData] =
     useState<RecommendationResponseData | null>(null);
 
-  // RTK Query hooks
   const { data: curtainsResponse } = useGetAllCurtainsQuery();
   const [recommendCurtains, { isLoading: isRecommending }] =
     useRecommendCurtainsMutation();
 
   useEffect(() => {
-    // Read uploaded room image and cached recommendation from sessionStorage
     const storedImg = sessionStorage.getItem("uploadedImageUrl");
-    if (storedImg) {
-      setUploadedImageUrl(storedImg);
-    }
-
     const cachedRecommendation = sessionStorage.getItem(
       "curtainSpecialistRecommendation",
     );
-    if (cachedRecommendation) {
-      try {
-        const parsed = JSON.parse(cachedRecommendation);
-        if (parsed && parsed.recommendedCurtains) {
-          setRecommendationData(parsed);
-          setActiveTab("specialist");
-        }
-      } catch (e) {
-        sessionStorage.removeItem("curtainSpecialistRecommendation");
+
+    const frame = requestAnimationFrame(() => {
+      if (storedImg) {
+        setUploadedImageUrl(storedImg);
       }
-    }
+      if (cachedRecommendation) {
+        try {
+          const parsed = JSON.parse(
+            cachedRecommendation,
+          ) as RecommendationResponseData;
+          if (parsed?.recommendedCurtains) {
+            setRecommendationData(parsed);
+            setActiveTab("specialist");
+          }
+        } catch {
+          sessionStorage.removeItem("curtainSpecialistRecommendation");
+        }
+      }
+    });
+
+    return () => cancelAnimationFrame(frame);
   }, []);
 
-  const handleRoomPhotoUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file || !file.type.startsWith("image/")) return;
+  const processRoomFile = async (file: File) => {
+    if (!file || !file.type.startsWith("image/")) {
+      toast.error("Please select a valid image file (JPG, PNG, or WebP).");
+      return;
+    }
 
     try {
       const dataUrl = await normalizeImageToJpeg(file);
       if (dataUrl) {
         sessionStorage.setItem("uploadedImageUrl", dataUrl);
         sessionStorage.setItem("roomImageId", Date.now().toString());
-        // Invalidate previous recommendation for the new photo
         sessionStorage.removeItem("curtainSpecialistRecommendation");
         setRecommendationData(null);
         setActiveTab("curtains");
         setUploadedImageUrl(dataUrl);
         setErrorMsg(null);
+        toast.success("Room photo updated! Pick any fabric to preview.");
       }
     } catch {
       const reader = new FileReader();
@@ -89,16 +94,26 @@ export default function SelectCurtainsPage() {
           setActiveTab("curtains");
           setUploadedImageUrl(dataUrl);
           setErrorMsg(null);
+          toast.success("Room photo updated! Pick any fabric to preview.");
         }
       };
       reader.readAsDataURL(file);
     }
   };
 
+  const handleRoomPhotoUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      await processRoomFile(file);
+    }
+    e.target.value = "";
+  };
+
   const handleRequestRecommendation = async () => {
     if (!uploadedImageUrl) {
       setErrorMsg("Please upload your room photo first.");
-      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
@@ -117,23 +132,21 @@ export default function SelectCurtainsPage() {
         );
         toast.success("Best matching curtains found for your room!");
       }
-    } catch (err: any) {
-      console.error("Specialist recommendation error:", err);
+    } catch (err: unknown) {
+      const apiErr = err as { data?: { message?: string }; message?: string };
       const message =
-        err?.data?.message ||
-        err?.message ||
-        "Could not generate interior recommendations. You can still pick fabrics from the catalog below.";
+        apiErr?.data?.message ||
+        apiErr?.message ||
+        "Could not generate AI recommendations. You can still pick fabrics from the catalog.";
       setErrorMsg(message);
       toast.error(message);
     }
   };
 
-  const handleSelectCurtain = (curtain: CurtainItem | any) => {
+  const handleSelectCurtain = (curtain: CurtainItem) => {
     if (!uploadedImageUrl) {
-      setErrorMsg(
-        "Please upload a room photo first before choosing a curtain.",
-      );
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      setErrorMsg("Upload a room photo first, then tap a fabric to preview it.");
+      toast.error("Please upload your room photo first.");
       return;
     }
 
@@ -153,58 +166,100 @@ export default function SelectCurtainsPage() {
     router.push("/generate-image");
   };
 
-  // Group curtains from API or fallback to static curtainData
-  const allApiCurtains = curtainsResponse?.data || [];
-  const fabrics =
-    allApiCurtains.length > 0
-      ? {
-          curtains: allApiCurtains.filter(
-            (c: any) => c.category === "curtains",
-          ),
-          sheers: allApiCurtains.filter((c: any) => c.category === "sheers"),
-          rollers: allApiCurtains.filter((c: any) => c.category === "rollers"),
-          all: allApiCurtains,
-        }
-      : {
-          ...curtainData,
-          all: [
-            ...(curtainData.curtains || []),
-            ...(curtainData.sheers || []),
-            ...(curtainData.rollers || []),
-          ],
-        };
+  const fabrics = useMemo(() => {
+    const allApiCurtains = (curtainsResponse?.data || []) as CurtainItem[];
+    if (allApiCurtains.length > 0) {
+      return {
+        curtains: allApiCurtains.filter((c) => c.category === "curtains"),
+        sheers: allApiCurtains.filter((c) => c.category === "sheers"),
+        rollers: allApiCurtains.filter((c) => c.category === "rollers"),
+        all: allApiCurtains,
+      };
+    }
 
-  // Determine current list to display
-  let currentList: any[] = [];
-  if (activeTab === "specialist" && recommendationData) {
-    currentList = recommendationData.recommendedCurtains || [];
-  } else if (activeTab === "all") {
-    currentList = fabrics.all || [];
-  } else if (
-    activeTab === "curtains" ||
-    activeTab === "sheers" ||
-    activeTab === "rollers"
-  ) {
-    currentList = fabrics[activeTab] || [];
-  } else {
-    currentList = fabrics.curtains || [];
-  }
+    const fallback = curtainData as {
+      curtains?: CurtainItem[];
+      sheers?: CurtainItem[];
+      rollers?: CurtainItem[];
+    };
+    const curtains = fallback.curtains || [];
+    const sheers = fallback.sheers || [];
+    const rollers = fallback.rollers || [];
+    return {
+      curtains,
+      sheers,
+      rollers,
+      all: [...curtains, ...sheers, ...rollers],
+    };
+  }, [curtainsResponse]);
+
+  const filteredList = useMemo(() => {
+    let baseList: CurtainItem[] = [];
+    if (activeTab === "specialist" && recommendationData) {
+      baseList = (recommendationData.recommendedCurtains || []) as CurtainItem[];
+    } else if (activeTab === "all") {
+      baseList = fabrics.all;
+    } else if (
+      activeTab === "curtains" ||
+      activeTab === "sheers" ||
+      activeTab === "rollers"
+    ) {
+      baseList = fabrics[activeTab];
+    } else {
+      baseList = fabrics.curtains;
+    }
+
+    const query = searchTerm.trim().toLowerCase();
+    if (!query) return baseList;
+
+    return baseList.filter((item) => {
+      const fields = [
+        item.name,
+        item.fabric,
+        item.material,
+        item.category,
+        ...(item.colors || []),
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return fields.includes(query);
+    });
+  }, [activeTab, recommendationData, fabrics, searchTerm]);
 
   const tabDescriptions: Record<TabType, string> = {
     specialist:
-      "Handpicked best curtains matching your room's wall colors, lighting, and decor.",
+      "AI-curated fabrics matched to your room's wall tones, daylight, and layout.",
     curtains:
-      "Full-length drapes in premium fabrics — from airy linens to rich blackouts.",
+      "Full-length drapes in tailored linens, velvets, and blackout weaves.",
     sheers:
-      "Light-filtering, semi-translucent sheers for soft natural light and subtle privacy.",
+      "Light-filtering translucent sheers for soft daylight and daytime privacy.",
     rollers:
-      "Sleek, minimalist roller blinds in textured and blackout options.",
-    all: "Browse the complete collection of Curtain AI fabrics.",
+      "Minimalist roller blinds in textured and full-blackout finishes.",
+    all: "Complete collection of Curtain AI fabrics ready for instant preview.",
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 pt-24 md:pt-28 pb-16 font-nunito">
-      {/* Hidden file input for uploading or changing room photo */}
+    <main className="relative min-h-screen w-full bg-white text-[#2D2D2D] font-[family-name:var(--font-nunito)] overflow-clip pt-22 md:pt-26 pb-16">
+      {/* Subtle Ambient Theme Glows (matching landing structure) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 -right-48 w-[820px] h-[820px] rounded-full z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(108, 140, 255, 0.16) 0%, rgba(108, 140, 255, 0) 70%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 -left-56 w-[760px] h-[760px] rounded-full z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(206, 111, 255, 0.14) 0%, rgba(206, 111, 255, 0) 70%)",
+        }}
+      />
+
+      {/* Hidden file input */}
       <input
         ref={fileInputRef}
         type="file"
@@ -213,66 +268,101 @@ export default function SelectCurtainsPage() {
         className="hidden"
       />
 
-      <div className="container mx-auto px-4 py-4 md:py-6">
-        <div className="max-w-7xl mx-auto">
-          {/* Progress Indicator */}
-          <ProgressBar
-            onUploadClick={() => fileInputRef.current?.click()}
-          />
-
-          {/* Page Heading */}
-          <div className="text-center mb-6">
-            <h1 className="text-xl md:text-2xl font-bold text-[#004642]">
-              Pick a curtain — tap any fabric to preview it
+      <div className="relative z-10 max-w-[1387px] mx-auto px-4 sm:px-6 lg:px-4">
+        {/* Compact Studio Header + Step Progress */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-6 border-b border-[#E8ECF8]">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.12em] uppercase bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent inline-block">
+              Curtain Studio
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#2D2D2D] tracking-[-0.03em] mt-1">
+              Pick a fabric to preview on your room
             </h1>
-            <p className="text-gray-500 text-sm mt-1">
-              The AI will drape your choice straight onto your room photo.
+            <p className="text-xs sm:text-sm text-[#6D6D6D] mt-1">
+              Manage your room photo on the left and tap any curtain on the
+              right to generate an instant AI preview.
             </p>
           </div>
 
-          {/* Error Message Alert */}
-          {errorMsg && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl mb-6 text-center max-w-xl mx-auto flex items-center justify-center gap-2">
+          <ProgressBar
+            hasRoomPhoto={Boolean(uploadedImageUrl)}
+            onUploadClick={() => fileInputRef.current?.click()}
+          />
+        </div>
+
+        {/* Inline Alert Banner */}
+        {errorMsg && (
+          <div className="mb-5 rounded-lg border border-[#F6D0CA] bg-[#FDF0EE] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[#A43B2E]">
+            <div className="flex items-center gap-2 text-xs sm:text-sm">
               <AlertCircle className="w-4 h-4 shrink-0" />
-              <span className="text-sm">{errorMsg}</span>
+              <span>{errorMsg}</span>
             </div>
-          )}
+            {!uploadedImageUrl && (
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#2D2D2D] text-white text-xs font-semibold cursor-pointer"
+              >
+                <Upload className="w-3.5 h-3.5" />
+                <span>Upload room photo</span>
+              </button>
+            )}
+          </div>
+        )}
 
-          {/* Room Photo Large Preview & Single Action or First-time Uploader */}
-          {uploadedImageUrl && uploadedImageUrl.trim() !== "" ? (
-            <RoomPhotoPreview
-              imageUrl={uploadedImageUrl}
-              onChangePhoto={() => fileInputRef.current?.click()}
-              onGetBestCurtains={handleRequestRecommendation}
+        {/* Two-Column Studio Workspace: Sticky Room Panel + Fabric Catalog */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Sticky Workspace Panel */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24">
+            {uploadedImageUrl && uploadedImageUrl.trim() !== "" ? (
+              <RoomPhotoPreview
+                imageUrl={uploadedImageUrl}
+                onChangePhoto={() => fileInputRef.current?.click()}
+                onDropFile={processRoomFile}
+                onGetBestCurtains={handleRequestRecommendation}
+                isLoading={isRecommending}
+                recommendationData={recommendationData}
+              />
+            ) : (
+              <RoomPhotoUploader
+                onUploadClick={() => fileInputRef.current?.click()}
+                onDropFile={processRoomFile}
+              />
+            )}
+          </aside>
+
+          {/* Right Fabric Catalog Grid */}
+          <section className="lg:col-span-8 min-w-0">
+            <CategoryTabs
+              activeTab={activeTab}
+              onTabChange={setActiveTab}
+              hasRecommendations={Boolean(recommendationData)}
+              recommendationsCount={
+                recommendationData?.recommendedCurtains?.length || 0
+              }
+              counts={{
+                curtains: fabrics.curtains.length,
+                sheers: fabrics.sheers.length,
+                rollers: fabrics.rollers.length,
+                all: fabrics.all.length,
+              }}
+              searchTerm={searchTerm}
+              onSearchChange={setSearchTerm}
+              description={
+                isRecommending
+                  ? "Analyzing your room palette & finding best matching curtains..."
+                  : tabDescriptions[activeTab]
+              }
+            />
+
+            <CurtainGrid
+              curtains={filteredList}
               isLoading={isRecommending}
+              onSelectCurtain={handleSelectCurtain}
+              hasSearch={Boolean(searchTerm.trim())}
+              onClearSearch={() => setSearchTerm("")}
             />
-          ) : (
-            <RoomPhotoUploader
-              onUploadClick={() => fileInputRef.current?.click()}
-            />
-          )}
-
-          {/* Sticky Category & Recommendation Tabs */}
-          <CategoryTabs
-            activeTab={activeTab}
-            onTabChange={setActiveTab}
-            hasRecommendations={Boolean(recommendationData)}
-            recommendationsCount={
-              recommendationData?.recommendedCurtains?.length || 0
-            }
-            description={
-              isRecommending
-                ? "Analyzing your room palette & finding the best curtains..."
-                : tabDescriptions[activeTab]
-            }
-          />
-
-          {/* Curtains Product Grid / Skeleton Loader */}
-          <CurtainGrid
-            curtains={currentList}
-            isLoading={isRecommending}
-            onSelectCurtain={handleSelectCurtain}
-          />
+          </section>
         </div>
       </div>
     </main>
