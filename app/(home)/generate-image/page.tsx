@@ -37,7 +37,7 @@ export default function GenerateImagePage() {
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
 
   // Styling & Fitting preferences
-  const [showPreferences, setShowPreferences] = useState<boolean>(false);
+  const [showPreferences, setShowPreferences] = useState<boolean>(true);
   const [drapeLength, setDrapeLength] = useState<string>("Floor-skimming");
   const [drapePosition, setDrapePosition] = useState<string>("Framing Sides");
   const [curtainRod, setCurtainRod] = useState<string>("Matte Black");
