@@ -36,22 +36,22 @@ export default function page() {
             "radial-gradient(circle, rgba(206, 111, 255, 0.36) 0%, rgba(206, 111, 255, 0.16) 40%, rgba(206, 111, 255, 0) 70%)",
         }}
       />
-      {/* Ellipse 3 (78:843): #6C8CFF glow on lower-right side */}
+      {/* Ellipse 3 (78:843): soft #6C8CFF blue-lavender wash lower along right side of FAQ */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[2050px] -right-[640px] md:-right-[520px] w-[1400px] h-[1400px] rounded-full z-0"
+        className="pointer-events-none absolute -bottom-[320px] -right-[760px] md:-right-[680px] w-[1400px] h-[1400px] rounded-full z-0"
         style={{
           background:
-            "radial-gradient(circle, rgba(108, 140, 255, 0.38) 0%, rgba(108, 140, 255, 0.16) 40%, rgba(108, 140, 255, 0) 70%)",
+            "radial-gradient(circle, rgba(108, 140, 255, 0.26) 0%, rgba(108, 140, 255, 0.12) 42%, rgba(108, 140, 255, 0) 72%)",
         }}
       />
-      {/* Ellipse 4 (88:1257): #CE6FFF orchid-lavender glow on bottom-left leading into Footer */}
+      {/* Ellipse 4 (88:1257): subtle #CE6FFF orchid-lavender glow on left side into Footer */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[520px] -left-[640px] md:-left-[540px] w-[1350px] h-[1350px] rounded-full z-0"
+        className="pointer-events-none absolute -bottom-[480px] -left-[680px] md:-left-[580px] w-[1350px] h-[1350px] rounded-full z-0"
         style={{
           background:
-            "radial-gradient(circle, rgba(206, 111, 255, 0.34) 0%, rgba(206, 111, 255, 0.14) 40%, rgba(206, 111, 255, 0) 70%)",
+            "radial-gradient(circle, rgba(206, 111, 255, 0.24) 0%, rgba(206, 111, 255, 0.10) 40%, rgba(206, 111, 255, 0) 70%)",
         }}
       />
 
