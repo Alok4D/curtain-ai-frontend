@@ -2,8 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { AlertCircle, Upload, ArrowLeft } from "lucide-react";
+import { AlertCircle, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { normalizeImageToJpeg } from "@/lib/utils";
 import curtainData from "@/data/curtains.json";
@@ -23,6 +22,7 @@ import {
 } from "./_components";
 
 export default function SelectCurtainsPage() {
+
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -271,34 +271,25 @@ export default function SelectCurtainsPage() {
       />
 
       <div className="relative z-10 max-w-[1387px] mx-auto px-4 sm:px-6 lg:px-4">
-        {/* Top Utility Row: Back Action + Progress Stepper */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#DCE2F2] bg-[#F8FAFF] hover:border-[#6C8CFF] hover:text-[#6C8CFF] text-xs font-semibold text-[#2D2D2D] transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Home</span>
-          </Link>
+        {/* Compact Header Row: Title + Stepper */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-6 border-b border-[#E8ECF8]">
+          <div>
+            <h1
+              className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent inline-block"
+              style={{ WebkitTextFillColor: "transparent" }}
+            >
+              Pick a fabric to preview on your room
+            </h1>
+            <p className="text-xs sm:text-sm text-[#6D6D6D] mt-1">
+              Manage your room photo on the left and tap any curtain on the
+              right to generate an instant AI preview.
+            </p>
+          </div>
 
           <ProgressBar
             hasRoomPhoto={Boolean(uploadedImageUrl)}
             onUploadClick={() => fileInputRef.current?.click()}
           />
-        </div>
-
-        {/* Page Title Block */}
-        <div className="pb-5 mb-6 border-b border-[#E8ECF8]">
-          <p className="text-xs font-semibold tracking-[0.12em] uppercase bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent inline-block">
-            Curtain Studio
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#2D2D2D] tracking-[-0.03em] mt-1">
-            Pick a fabric to preview on your room
-          </h1>
-          <p className="text-xs sm:text-sm text-[#6D6D6D] mt-1">
-            Manage your room photo on the left and tap any curtain on the right
-            to generate an instant AI preview.
-          </p>
         </div>
 
         {/* Inline Alert Banner */}

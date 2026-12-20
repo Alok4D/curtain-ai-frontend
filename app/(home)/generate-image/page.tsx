@@ -248,7 +248,10 @@ export default function GenerateImagePage() {
         {/* Compact Header Row: Title + Stepper */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-6 border-b border-[#E8ECF8]">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#2D2D2D] tracking-[-0.03em]">
+            <h1
+              className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent inline-block"
+              style={{ WebkitTextFillColor: "transparent" }}
+            >
               See your room transformed
             </h1>
             <p className="text-xs sm:text-sm text-[#6D6D6D] mt-1">
