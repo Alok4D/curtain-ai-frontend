@@ -52,7 +52,7 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="w-full bg-transparent pt-16 pb-10 md:pt-20 md:pb-12 px-4 sm:px-6 lg:px-8 font-nunito antialiased text-[#1F2937] scroll-mt-20"
+      className="w-full bg-transparent pt-16 pb-10 md:pt-20 md:pb-16 px-4 sm:px-6 lg:px-8 font-nunito antialiased text-[#1F2937] scroll-mt-20"
     >
       <div className="max-w-[1240px] mx-auto flex flex-col gap-[40px]">
         {/* Header Area */}
