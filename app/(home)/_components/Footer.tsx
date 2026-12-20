@@ -5,7 +5,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <div className="w-full bg-[#004642] text-white selection:bg-[#0a6456] selection:text-white font-['Urbanist',sans-serif]">
+    <div className="w-full bg-[#004642] text-white selection:bg-[#0a6456] selection:text-white font-nunito">
       {/* Main Container */}
       <div className="w-full max-w-[1387px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8 xl:px-10 flex flex-col justify-center pt-10 sm:pt-14 md:pt-16 lg:pt-20">
         {/* ==================== FOOTER SECTION ==================== */}

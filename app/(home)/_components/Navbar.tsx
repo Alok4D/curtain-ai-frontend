@@ -32,7 +32,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 w-full bg-[#004642] font-['Urbanist',sans-serif] border-b border-emerald-900/40 shadow-xs">
+    <header className="fixed inset-x-0 top-0 z-50 w-full bg-[#004642] font-nunito border-b border-emerald-900/40 shadow-xs">
       <div className="max-w-[1387px] mx-auto w-full px-4 sm:px-6 lg:px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* 1. Left: Logo */}

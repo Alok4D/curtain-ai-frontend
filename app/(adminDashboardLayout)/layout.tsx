@@ -8,7 +8,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex h-screen overflow-hidden w-full max-w-full bg-[#f8faf9] font-['Urbanist',sans-serif]">
+    <div className="flex h-screen overflow-hidden w-full max-w-full bg-[#f8faf9] font-nunito">
       <DashboardSidebar />
       <div className="flex flex-col flex-1 overflow-hidden min-w-0">
         <DashboardHeader />

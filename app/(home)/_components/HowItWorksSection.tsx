@@ -41,7 +41,7 @@ export default function HowItWorksSection() {
     <section
       id="how-it-works"
       aria-labelledby="how-heading"
-      className="bg-gray-50 font-['Urbanist',sans-serif] scroll-mt-16 md:scroll-mt-20"
+      className="bg-gray-50 font-nunito scroll-mt-16 md:scroll-mt-20"
     >
       <div className="w-full max-w-[1387px] mx-auto px-4 py-12 md:py-16">
         {/* Section Header */}

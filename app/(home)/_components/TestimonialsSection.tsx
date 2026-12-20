@@ -24,7 +24,7 @@ const testimonials: Testimonial[] = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="w-full bg-[#FFFFFF] py-16 md:py-16 font-['Urbanist',sans-serif]">
+    <section className="w-full bg-[#FFFFFF] py-16 md:py-16 font-nunito">
       <div className="max-w-[1387] mx-auto px-6 md:px-12 lg:px-4">
         
         {/* Section Header */}

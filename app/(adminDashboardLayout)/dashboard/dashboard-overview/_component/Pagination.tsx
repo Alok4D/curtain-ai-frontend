@@ -35,7 +35,7 @@ export const Pagination = ({
   };
 
   return (
-    <div className="flex items-center justify-center gap-1.5 mt-6 font-['Urbanist',sans-serif]">
+    <div className="flex items-center justify-center gap-1.5 mt-6 font-nunito">
       {/* Prev */}
       <button
         type="button"

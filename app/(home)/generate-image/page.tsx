@@ -169,7 +169,7 @@ export default function GenerateImagePage() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 pt-24 md:pt-28 pb-16 font-['Urbanist',sans-serif]">
+    <main className="min-h-screen bg-gray-50 pt-24 md:pt-28 pb-16 font-nunito">
       {/* Invisible Canvas for Confetti */}
       <ConfettiCanvas ref={confettiRef} />
 

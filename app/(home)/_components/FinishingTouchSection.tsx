@@ -11,7 +11,7 @@ export default function FinishingTouchSection() {
     <section
       id="book-visit"
       aria-labelledby="finishing-touch-heading"
-      className="w-full bg-[#313D29] py-16 md:py-20 lg:py-24 text-white font-['Urbanist',sans-serif] antialiased overflow-hidden border-b border-white/10"
+      className="w-full bg-[#313D29] py-16 md:py-20 lg:py-24 text-white font-nunito antialiased overflow-hidden border-b border-white/10"
     >
       <div className="max-w-[1387px] mx-auto px-4 sm:px-6 md:px-8 lg:px-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">

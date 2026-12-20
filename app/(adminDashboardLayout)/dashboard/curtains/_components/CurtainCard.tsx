@@ -20,7 +20,7 @@ export default function CurtainCard({ fabric, onDelete }: CurtainCardProps) {
   const fabricId = fabric.id || fabric._id;
 
   return (
-    <div className="bg-white rounded-none border border-gray-200 shadow-none hover:border-gray-400 transition-colors group flex flex-col justify-between font-['Urbanist',sans-serif]">
+    <div className="bg-white rounded-none border border-gray-200 shadow-none hover:border-gray-400 transition-colors group flex flex-col justify-between font-nunito">
       {/* Image Preview with Category & Badges */}
       <Link
         href={`/dashboard/curtains/${fabricId}`}

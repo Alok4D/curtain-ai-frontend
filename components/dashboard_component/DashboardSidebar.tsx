@@ -88,7 +88,7 @@ export function DashboardSidebar() {
   ];
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#004642] text-white border-r border-[#033633] overflow-hidden font-['Urbanist',sans-serif]">
+    <div className="flex flex-col h-full bg-[#004642] text-white border-r border-[#033633] overflow-hidden font-nunito">
       {/* Brand Header */}
       <div
         className={cn(

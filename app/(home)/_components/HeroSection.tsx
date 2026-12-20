@@ -65,7 +65,7 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="w-full bg-[#FFFFFF] font-['Urbanist',sans-serif] overflow-hidden"
+      className="w-full bg-[#FFFFFF] font-nunito overflow-hidden"
     >
       <div className="max-w-[1387px] mx-auto px-4 sm:px-4 md:px-6 lg:px-6 xl:px-4 pt-24 pb-10 md:pt-36 md:pb-16">
         <div className="flex flex-col md:flex-row gap-8 md:gap-4 lg:gap-8 xl:gap-12 items-center">

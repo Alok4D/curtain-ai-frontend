@@ -23,7 +23,7 @@ export function DashboardHeader() {
   };
 
   return (
-    <header className="w-full bg-white border-b border-gray-200 py-3.5 px-4 sm:px-8 z-30 font-['Urbanist',sans-serif]">
+    <header className="w-full bg-white border-b border-gray-200 py-3.5 px-4 sm:px-8 z-30 font-nunito">
       <div className="w-full flex justify-between items-center gap-4">
         {/* Left: Header Title / Context */}
         <div className="flex-1 max-w-md hidden sm:block">

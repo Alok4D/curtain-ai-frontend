@@ -1,6 +1,6 @@
 export default function CurtainGridSkeleton() {
   return (
-    <div className="space-y-5 animate-pulse font-['Urbanist',sans-serif]">
+    <div className="space-y-5 animate-pulse font-nunito">
       {/* Header Skeleton */}
       <div className="bg-white p-5 rounded-none border border-gray-200 shadow-none flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

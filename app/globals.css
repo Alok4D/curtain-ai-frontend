@@ -6,7 +6,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-nunito), sans-serif;
+  --font-nunito: var(--font-nunito), sans-serif;
+  --font-manrope: var(--font-manrope);
   --font-montserrat: var(--font-montserrat);
   --font-inter: var(--font-inter);
   --font-mono: var(--font-mono);
@@ -89,6 +91,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-nunito), sans-serif;
   }
 }
 
@@ -98,7 +101,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-sans);
+  font-family: var(--font-nunito), sans-serif;
 }
 
 /* Custom Scrollbar Styles */

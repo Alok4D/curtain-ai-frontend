@@ -245,7 +245,7 @@ function UpdateCurtainForm() {
 
   if (isFetchingCurtain) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 space-y-3 font-['Urbanist',sans-serif]">
+      <div className="flex flex-col items-center justify-center py-24 space-y-3 font-nunito">
         <Loader2 className="w-8 h-8 animate-spin text-[#004642]" />
         <p className="text-sm font-semibold text-gray-500">Loading curtain product...</p>
       </div>
@@ -254,7 +254,7 @@ function UpdateCurtainForm() {
 
   if (!curtain && !isFetchingCurtain) {
     return (
-      <div className="bg-white p-8 border border-gray-200 text-center max-w-lg mx-auto font-['Urbanist',sans-serif] space-y-4">
+      <div className="bg-white p-8 border border-gray-200 text-center max-w-lg mx-auto font-nunito space-y-4">
         <AlertCircle className="w-10 h-10 text-amber-500 mx-auto" />
         <h2 className="text-lg font-bold text-gray-800">Curtain Fabric Not Found</h2>
         <p className="text-sm text-gray-500">
@@ -270,7 +270,7 @@ function UpdateCurtainForm() {
   }
 
   return (
-    <div className="font-['Urbanist',sans-serif] text-[#1C201D] pb-12">
+    <div className="font-nunito text-[#1C201D] pb-12">
       <div className="max-w-full mx-auto space-y-6">
         {/* Top Back Link */}
         <div>
@@ -725,7 +725,7 @@ export default function UpdateCurtainPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex items-center justify-center py-20 font-['Urbanist',sans-serif]">
+        <div className="flex items-center justify-center py-20 font-nunito">
           <Loader2 className="w-8 h-8 animate-spin text-[#004642]" />
         </div>
       }

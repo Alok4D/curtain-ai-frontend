@@ -92,7 +92,7 @@ export default function CurtainManagementPage() {
   const hasFilters = activeTab !== "all" || Boolean(searchQuery.trim());
 
   return (
-    <div className="space-y-5 font-['Urbanist',sans-serif]">
+    <div className="space-y-5 font-nunito">
       {/* 1. Header with Stats & Actions */}
       <CurtainsHeader
         onSeedCatalog={handleSeedCatalog}

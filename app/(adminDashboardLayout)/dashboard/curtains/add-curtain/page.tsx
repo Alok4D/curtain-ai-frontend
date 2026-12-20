@@ -283,7 +283,7 @@ export default function AddCurtainForm() {
   };
 
   return (
-    <div className="font-['Urbanist',sans-serif] text-[#1C201D] pb-12">
+    <div className="font-nunito text-[#1C201D] pb-12">
       <div className="max-w-full mx-auto space-y-6">
         {/* Top Back Link */}
         <div>
