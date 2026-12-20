@@ -15,7 +15,7 @@ export default function CurtainsHeader({
   totalCount,
 }: CurtainsHeaderProps) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-['Urbanist',sans-serif] bg-white p-4 sm:p-5 border border-gray-200 shadow-none rounded-none">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-nunito bg-white p-4 sm:p-5 border border-gray-200 shadow-none rounded-none">
       <div>
         <h1 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
           Curtain Fabrics

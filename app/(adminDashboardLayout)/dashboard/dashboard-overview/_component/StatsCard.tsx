@@ -22,7 +22,7 @@ export const StatsCard = ({
   bgColor = "bg-[#004642]/10",
 }: StatsCardProps) => {
   return (
-    <div className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-xs flex flex-col justify-between font-['Urbanist',sans-serif] hover:shadow-sm transition-shadow">
+    <div className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-xs flex flex-col justify-between font-nunito hover:shadow-sm transition-shadow">
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
           {title}

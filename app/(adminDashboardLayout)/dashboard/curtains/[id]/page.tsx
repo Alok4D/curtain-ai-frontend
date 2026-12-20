@@ -35,7 +35,7 @@ import DeleteCurtainModal from "../_components/DeleteCurtainModal";
 // Skeleton loader matching single curtain page layout
 function SingleCurtainSkeleton() {
   return (
-    <div className="space-y-6 animate-pulse font-['Urbanist',sans-serif]">
+    <div className="space-y-6 animate-pulse font-nunito">
       {/* Breadcrumb Skeleton */}
       <div className="h-4 w-56 bg-gray-200" />
 
@@ -129,7 +129,7 @@ export default function SingleCurtainPage() {
 
   if (isError || !curtain) {
     return (
-      <div className="bg-white p-12 text-center border border-gray-200 shadow-none max-w-lg mx-auto font-['Urbanist',sans-serif] mt-10">
+      <div className="bg-white p-12 text-center border border-gray-200 shadow-none max-w-lg mx-auto font-nunito mt-10">
         <div className="w-12 h-12 bg-red-50 text-red-500 flex items-center justify-center mx-auto mb-3">
           <Layers className="w-6 h-6" />
         </div>
@@ -155,7 +155,7 @@ export default function SingleCurtainPage() {
   const currentImage = allImages[selectedImageIndex] || allImages[0] || "";
 
   return (
-    <div className="space-y-6 font-['Urbanist',sans-serif] text-[#2D312E]">
+    <div className="space-y-6 font-nunito text-[#2D312E]">
       {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-2 text-xs text-gray-500">
         <Link

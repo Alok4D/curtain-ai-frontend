@@ -72,14 +72,18 @@ export default function HeroSection() {
 
           {/* Left Column: Content & Upload CTA */}
           <div className="w-full md:w-1/2 text-left">
-            <p className="text-xs md:text-sm font-semibold tracking-[0.14em] landing-gradient-text uppercase inline-block">
+            <p
+              className="text-xs md:text-sm font-semibold tracking-[0.14em] bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent uppercase inline-block"
+              style={{ WebkitTextFillColor: "transparent" }}
+            >
               FREE AI VISUALIZER
             </p>
 
             {/* H1 Heading with Figma gradient typography */}
             <h1
               id="hero-heading"
-              className="text-3xl md:text-4xl lg:text-[44px] xl:text-[52px] font-semibold tracking-[-0.03em] leading-[1.25] mt-3 landing-gradient-text"
+              className="text-3xl md:text-4xl lg:text-[44px] xl:text-[52px] font-semibold tracking-[-0.03em] leading-[1.25] mt-3 bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent"
+              style={{ WebkitTextFillColor: "transparent" }}
             >
               See new curtains on{" "}
               <span className="underline decoration-[#9D7EFF]/75 decoration-4 underline-offset-4">
@@ -115,7 +119,7 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={handleBoxClick}
-                className="landing-gradient-btn px-6 py-4 sm:py-5 md:py-4 lg:py-5 cursor-pointer w-full relative overflow-hidden"
+                className="bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white rounded-[12px] px-6 py-4 sm:py-5 md:py-4 lg:py-5 shadow-[0_6px_18px_rgba(108,140,255,0.24)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_26px_rgba(108,140,255,0.34),0_4px_12px_rgba(206,111,255,0.22)] active:translate-y-0 transition-all duration-200 cursor-pointer w-full relative overflow-hidden"
               >
                 <div className="flex items-center gap-3 sm:gap-4 md:gap-3.5 lg:gap-4 justify-center">
                   <svg
@@ -413,7 +417,15 @@ export default function HeroSection() {
                 />
 
                 {/* Sweeping Reveal Glow Line */}
-                <div className="landing-reveal-line" aria-hidden="true" />
+                <div
+                  className="hero-reveal-line"
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "linear-gradient(to bottom, transparent, rgba(108, 140, 255, 0.95), rgba(206, 111, 255, 0.95), transparent)",
+                    boxShadow: "0 0 14px 3px rgba(108, 140, 255, 0.55)",
+                  }}
+                />
 
                 {/* AI Preview Badge with Sparkle */}
                 <span className="absolute top-2 left-2 xl:top-3 xl:left-3 bg-gradient-to-r from-[#6C8CFF] to-[#CE6FFF] text-white text-[10px] xl:text-xs font-semibold px-2 xl:px-2.5 py-0.5 xl:py-1 rounded-full shadow flex items-center gap-1 xl:gap-1.5 z-10 select-none">

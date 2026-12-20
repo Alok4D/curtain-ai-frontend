@@ -18,7 +18,10 @@ export default function BeforeAfterSection() {
           
           {/* Left Column: Heading, Description & CTA */}
           <div className="w-full md:w-[45%] text-left">
-            <p className="text-sm md:text-[16px] font-medium tracking-[-0.02em] landing-gradient-text uppercase inline-block">
+            <p
+              className="text-sm md:text-[16px] font-medium tracking-[-0.02em] bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent uppercase inline-block"
+              style={{ WebkitTextFillColor: "transparent" }}
+            >
               Why guess?
             </p>
 
@@ -39,7 +42,7 @@ export default function BeforeAfterSection() {
             <div className="mt-6">
               <Link
                 href="/#hero-heading"
-                className="inline-flex items-center gap-2 landing-gradient-btn text-[16px] leading-[1.5] px-6 py-3"
+                className="inline-flex items-center justify-center gap-2 bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white rounded-[12px] font-semibold tracking-[-0.02em] text-[16px] leading-[1.5] min-h-[52px] px-6 py-3 shadow-[0_6px_18px_rgba(108,140,255,0.24)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_26px_rgba(108,140,255,0.34),0_4px_12px_rgba(206,111,255,0.22)] active:translate-y-0 transition-all duration-200"
               >
                 <span>Upload your room photo</span>
                 <svg

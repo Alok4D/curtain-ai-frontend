@@ -16,7 +16,7 @@ export default function EmptyCurtainsState({
   isSeeding,
 }: EmptyCurtainsStateProps) {
   return (
-    <div className="bg-white p-12 text-center rounded-none border border-gray-200 shadow-none font-['Urbanist',sans-serif]">
+    <div className="bg-white p-12 text-center rounded-none border border-gray-200 shadow-none font-nunito">
       <div className="w-12 h-12 rounded-none border border-gray-200 bg-gray-50 flex items-center justify-center text-gray-400 mx-auto mb-3">
         <Layers className="w-6 h-6 text-gray-400" />
       </div>

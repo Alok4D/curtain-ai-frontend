@@ -52,7 +52,10 @@ export default function AtelierFaqSection() {
         
         {/* Header Area */}
         <div className="text-center mb-12 sm:mb-14">
-          <span className="inline-block text-[15px] sm:text-[18px] font-medium tracking-[-0.02em] landing-gradient-text mb-2">
+          <span
+            className="inline-block text-[15px] sm:text-[18px] font-medium tracking-[-0.02em] bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent mb-2"
+            style={{ WebkitTextFillColor: "transparent" }}
+          >
             FAQ
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-[36px] font-semibold leading-[1.3] text-[#1F2937] tracking-[-0.03em]">

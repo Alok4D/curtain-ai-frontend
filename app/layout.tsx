@@ -17,7 +17,7 @@ const nunito = Nunito({
 });
 
 const manrope = Manrope({
-  variable: "--font-sans",
+  variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["200", "300", "400", "500", "600", "700", "800"],
 });
@@ -53,8 +53,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${urbanist.variable} ${nunito.variable} ${manrope.variable} ${montserrat.variable} ${inter.variable} font-urbanist antialiased`}
-        style={{ "--font-title": "var(--font-urbanist)" } as React.CSSProperties}
+        className={`${nunito.variable} ${urbanist.variable} ${manrope.variable} ${montserrat.variable} ${inter.variable} font-nunito antialiased`}
+        style={{ "--font-title": "var(--font-nunito)" } as React.CSSProperties}
       >
         <ReduxProvider>
           <div className="min-h-screen flex flex-col">

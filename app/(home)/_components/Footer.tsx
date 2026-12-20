@@ -33,7 +33,7 @@ const Footer = () => {
               aria-label="Curtain AI home"
             >
               <div className="flex items-center gap-2.5 text-[#1F2937]">
-                <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] landing-gradient-bg p-1.5 shrink-0">
+                <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] shadow-[0_6px_18px_rgba(108,140,255,0.24)] p-1.5 shrink-0">
                   <Image
                     src="/nav-logo/Untitled-1.png"
                     width={36}
@@ -138,7 +138,7 @@ const Footer = () => {
                   href="https://wa.me/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 landing-gradient-btn text-[14px] sm:text-[15px] px-5 py-2.5 mb-3 sm:mb-4"
+                  className="inline-flex items-center justify-center gap-2 bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white rounded-[12px] font-semibold tracking-[-0.02em] text-[14px] sm:text-[15px] min-h-[44px] px-5 py-2.5 shadow-[0_6px_18px_rgba(108,140,255,0.24)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_26px_rgba(108,140,255,0.34),0_4px_12px_rgba(206,111,255,0.22)] active:translate-y-0 transition-all duration-200 mb-3 sm:mb-4"
                 >
                   {/* WhatsApp Icon */}
                   <svg

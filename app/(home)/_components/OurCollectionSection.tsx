@@ -81,7 +81,10 @@ export default function OurCollectionSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-base md:text-[18px] font-medium tracking-[-0.02em] landing-gradient-text inline-block">
+          <p
+            className="text-base md:text-[18px] font-medium tracking-[-0.02em] bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent inline-block"
+            style={{ WebkitTextFillColor: "transparent" }}
+          >
             Our collection
           </p>
           <h2

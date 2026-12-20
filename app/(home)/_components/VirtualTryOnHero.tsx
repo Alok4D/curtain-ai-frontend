@@ -30,7 +30,7 @@ const VirtualTryOnHero = () => {
             <div className="pt-2">
               <Link
                 href="/select-curtains"
-                className="inline-flex items-center justify-center landing-gradient-btn text-[16px] leading-[1.5] px-6 py-3 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#6C8CFF] cursor-pointer"
+                className="inline-flex items-center justify-center bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white rounded-[12px] font-semibold tracking-[-0.02em] text-[16px] leading-[1.5] min-h-[52px] px-6 py-3 shadow-[0_6px_18px_rgba(108,140,255,0.24)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_26px_rgba(108,140,255,0.34),0_4px_12px_rgba(206,111,255,0.22)] active:translate-y-0 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#6C8CFF] cursor-pointer"
               >
                 Try it now!
               </Link>

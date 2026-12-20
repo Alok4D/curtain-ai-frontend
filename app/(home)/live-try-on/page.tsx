@@ -149,7 +149,7 @@ export default function LiveTryOnPage() {
   return (
     <div
       ref={containerRef}
-      className="relative w-screen h-screen bg-black overflow-hidden select-none font-['Urbanist',sans-serif] flex flex-col justify-between"
+      className="relative w-screen h-screen bg-black overflow-hidden select-none font-nunito flex flex-col justify-between"
     >
       {/* ========================================================
           1. TOP AR CONTROLS HEADER

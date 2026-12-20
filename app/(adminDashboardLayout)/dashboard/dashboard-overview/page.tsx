@@ -31,7 +31,7 @@ export default function DashboardOverviewPage() {
   );
 
   return (
-    <div className="space-y-8 font-['Urbanist',sans-serif] text-[#2D312E]">
+    <div className="space-y-8 font-nunito text-[#2D312E]">
       {/* Top Welcome & Refresh Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

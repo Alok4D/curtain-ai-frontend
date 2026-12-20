@@ -1,6 +1,6 @@
 export const OverviewSkeleton = () => {
   return (
-    <div className="space-y-8 animate-pulse font-['Urbanist',sans-serif]">
+    <div className="space-y-8 animate-pulse font-nunito">
       {/* 4 Stats Cards Skeleton */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
         {Array.from({ length: 4 }).map((_, index) => (

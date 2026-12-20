@@ -61,7 +61,7 @@ export const UserTable = ({ entries }: UserTableProps) => {
   }
 
   return (
-    <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-xs font-['Urbanist',sans-serif]">
+    <div className="bg-white border border-gray-200/80 rounded-2xl overflow-hidden shadow-xs font-nunito">
       <div className="overflow-x-auto">
         <Table>
           <TableHeader className="bg-gray-50/70 border-b border-gray-200">

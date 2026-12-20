@@ -42,7 +42,7 @@ export default function DeleteCurtainModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150 font-['Urbanist',sans-serif]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-150 font-nunito">
       <div className="bg-white rounded-none border border-gray-200 shadow-2xl max-w-md w-full overflow-hidden p-6 space-y-4">
         <div className="flex items-start justify-between">
           <div className="w-10 h-10 rounded-none bg-red-100 text-red-600 flex items-center justify-center">

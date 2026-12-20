@@ -30,7 +30,7 @@ export default function CurtainFilters({
   ];
 
   return (
-    <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-white p-3 sm:p-4 rounded-none border border-gray-200 shadow-none font-['Urbanist',sans-serif]">
+    <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-white p-3 sm:p-4 rounded-none border border-gray-200 shadow-none font-nunito">
       {/* Category Tabs */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 scrollbar-none">
         {tabs.map((tab) => {

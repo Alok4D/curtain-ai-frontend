@@ -203,7 +203,7 @@ export default function SelectCurtainsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 pt-24 md:pt-28 pb-16 font-['Urbanist',sans-serif]">
+    <main className="min-h-screen bg-gray-50 pt-24 md:pt-28 pb-16 font-nunito">
       {/* Hidden file input for uploading or changing room photo */}
       <input
         ref={fileInputRef}
