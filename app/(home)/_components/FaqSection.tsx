@@ -69,7 +69,7 @@ export default function FaqSection() {
         </div>
 
         {/* Two-Column Illustration + Accordion Layout */}
-        <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-10 lg:gap-[66px] w-full">
+        <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-10 lg:gap-[86px] w-full">
           {/* Left Column: 3D Notebook Illustration */}
           <div className="relative shrink-0 w-[260px] h-[260px] sm:w-[360px] sm:h-[360px] lg:w-[430px] lg:h-[430px] xl:w-[500px] xl:h-[500px]">
             <Image
