@@ -11,7 +11,7 @@ import RealSupportSection from "./_components/RealSupportSection";
 
 export default function page() {
   return (
-    <div className="landing-theme relative w-full bg-white text-[#1F2937] overflow-x-clip">
+    <div className="landing-theme relative w-full bg-white text-[#1F2937] overflow-clip">
       {/* Figma Node 78:865 — Top Linear Gradient Wash (#6C8CFF 20% -> #415499 0%) */}
       <div
         aria-hidden="true"
