@@ -71,7 +71,7 @@ export default function Navbar() {
                     priority
                   />
                 </span>
-                <span className="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-[#2D2D2D] group-hover:text-[#6C8CFF] transition-colors">
+                <span className="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-[#2D2D2D]">
                   Curtain AI
                 </span>
               </div>
@@ -85,7 +85,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="text-base lg:text-[17px] text-[#1F2937] hover:text-[#6C8CFF] font-medium tracking-[-0.02em] transition-colors hover:underline underline-offset-8 decoration-2 decoration-[#6C8CFF]/70 cursor-pointer"
+                className="text-base lg:text-[17px] text-[#1F2937] font-medium tracking-[-0.02em] hover:underline underline-offset-8 decoration-2 decoration-[#6C8CFF]/70 cursor-pointer"
               >
                 {link.name}
               </Link>
@@ -96,7 +96,7 @@ export default function Navbar() {
           <div className="flex items-center justify-end gap-x-3 shrink-0">
             {/* Desktop CTAs */}
             <Link
-              className="hidden md:inline-flex items-center justify-center bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] h-[52px] px-6 py-2.5 rounded-[12px] text-[16px] font-bold leading-[1.5] tracking-[-0.02em] text-white shadow-[0_6px_18px_rgba(108,140,255,0.24)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_26px_rgba(108,140,255,0.34),0_4px_12px_rgba(206,111,255,0.22)] active:translate-y-0 transition-all duration-200 whitespace-nowrap"
+              className="hidden md:inline-flex items-center justify-center bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] h-[52px] px-6 py-2.5 rounded-[8px] text-[16px] font-medium leading-[1.5] tracking-[-0.02em] text-white whitespace-nowrap"
               href="/select-curtains"
               onClick={(e) => handleNavClick(e, "/select-curtains")}
             >
@@ -104,7 +104,7 @@ export default function Navbar() {
             </Link>
 
             <Link
-              className="hidden md:inline-flex items-center justify-center min-h-[52px] min-w-[111px] px-5 py-2.5 rounded-[12px] bg-white/10 border border-[#6C8CFF] text-[#6C8CFF] text-[16px] font-bold leading-[1.5] tracking-[-0.02em] hover:bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] hover:border-transparent hover:text-white hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(108,140,255,0.28),0_4px_12px_rgba(206,111,255,0.18)] active:translate-y-0 transition-all duration-200 whitespace-nowrap"
+              className="hidden md:inline-flex items-center justify-center min-h-[52px] min-w-[111px] px-5 py-2.5 rounded-[8px] bg-white/10 border border-[#6C8CFF] text-[#6C8CFF] text-[16px] font-medium leading-[1.5] tracking-[-0.02em] whitespace-nowrap"
               href="/login"
               onClick={() => setIsOpen(false)}
             >
@@ -113,7 +113,7 @@ export default function Navbar() {
 
             {/* Mobile Mini CTA */}
             <Link
-              className="md:hidden inline-flex items-center justify-center bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] h-10 px-4 py-2 rounded-[12px] text-[14px] font-bold leading-[1.5] tracking-[-0.02em] text-white shadow-[0_6px_18px_rgba(108,140,255,0.24)] whitespace-nowrap"
+              className="md:hidden inline-flex items-center justify-center bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] h-10 px-4 py-2 rounded-[12px] text-[14px] font-medium leading-[1.5] tracking-[-0.02em] text-white whitespace-nowrap"
               href="/select-curtains"
               onClick={(e) => handleNavClick(e, "/select-curtains")}
             >
@@ -124,7 +124,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden w-9 h-9 flex items-center justify-center rounded-[10px] bg-white border border-[#6C8CFF]/40 text-[#6C8CFF] hover:bg-[#EEF2FF] transition-colors cursor-pointer"
+              className="md:hidden w-9 h-9 flex items-center justify-center rounded-[10px] bg-white border border-[#6C8CFF]/40 text-[#6C8CFF] cursor-pointer"
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
             >
@@ -143,7 +143,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-[#1F2937] hover:text-[#6C8CFF] hover:bg-[#EEF2FF] transition-colors tracking-[-0.02em]"
+                className="flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-[#1F2937] hover:bg-[#EEF2FF] transition-colors tracking-[-0.02em]"
               >
                 <span>{link.name}</span>
                 <ChevronRight className="w-4 h-4 text-[#6C8CFF]/60" />
@@ -154,14 +154,14 @@ export default function Navbar() {
               <Link
                 href="/select-curtains"
                 onClick={(e) => handleNavClick(e, "/select-curtains")}
-                className="flex items-center justify-center w-full min-h-[52px] py-3 px-6 rounded-[12px] bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white text-[16px] font-bold tracking-[-0.02em] shadow-[0_6px_18px_rgba(108,140,255,0.24)]"
+                className="flex items-center justify-center w-full min-h-[52px] py-3 px-6 rounded-[12px] bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white text-[16px] font-bold tracking-[-0.02em]"
               >
                 Try your room
               </Link>
               <Link
                 href="/login"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center w-full min-h-[52px] py-2.5 px-5 rounded-[12px] bg-white/10 border border-[#6C8CFF] text-[#6C8CFF] text-[16px] font-bold tracking-[-0.02em] hover:bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] hover:border-transparent hover:text-white transition-all"
+                className="flex items-center justify-center w-full min-h-[52px] py-2.5 px-5 rounded-[12px] bg-white/10 border border-[#6C8CFF] text-[#6C8CFF] text-[16px] font-bold tracking-[-0.02em]"
               >
                 Log In
               </Link>

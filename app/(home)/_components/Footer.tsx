@@ -42,7 +42,7 @@ const Footer = () => {
                     className="w-full h-full object-contain shrink-0"
                   />
                 </span>
-                <span className="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-[#2D2D2D] group-hover:text-[#6C8CFF] transition-colors">
+                <span className="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-[#2D2D2D]">
                   Curtain AI
                 </span>
               </div>
