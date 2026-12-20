@@ -3,13 +3,13 @@ const RealSupportSection = () => {
     <section
       id="book-visit"
       aria-labelledby="real-support-heading"
-      className="w-full bg-transparent py-12 md:py-16 font-nunito scroll-mt-20"
+      className="w-full bg-transparent pb-1 pt-8 font-nunito scroll-mt-20"
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1387px] mx-auto px-4 sm:px-4 lg:px-4">
         <div className="bg-white border border-[#6C8CFF]/25 rounded-[20px] shadow-[0_12px_36px_rgba(108,140,255,0.10)] overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
             {/* Left Column: Support Video Visual */}
-            <div className="md:col-span-6 relative min-h-[260px] sm:min-h-[320px] md:min-h-[360px] bg-[#EEF2FF]">
+            <div className="md:col-span-6 relative min-h-[260px] sm:min-h-[340px] md:min-h-[400px] bg-[#EEF2FF]">
               <video
                 src="/curtain-video/real-support.mp4"
                 poster="/curtain-video/real-support-poster.webp"
