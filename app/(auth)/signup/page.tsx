@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   Eye,
@@ -23,8 +23,10 @@ import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
 import { setUser } from "@/lib/feature/auth/authSlice";
 import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
 
-export default function RegisterPage() {
+function RegisterContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectTarget = searchParams.get("redirect") || "/";
   const dispatch = useAppDispatch();
   const { isHydrated, isAuthenticated, user } = useAppSelector(
     (state) => state.auth,
@@ -32,9 +34,11 @@ export default function RegisterPage() {
 
   useEffect(() => {
     if (isHydrated && isAuthenticated && user) {
-      router.replace(user.role === "admin" ? "/dashboard" : "/");
+      router.replace(
+        user.role === "admin" ? "/dashboard" : redirectTarget,
+      );
     }
-  }, [isHydrated, isAuthenticated, user, router]);
+  }, [isHydrated, isAuthenticated, user, redirectTarget, router]);
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -107,7 +111,7 @@ export default function RegisterPage() {
             }),
           );
           toast.success("Account created! Welcome to Curtain AI.");
-          router.push("/");
+          router.push(redirectTarget);
           return;
         }
       } catch {
@@ -225,7 +229,7 @@ export default function RegisterPage() {
 
           {/* Google Sign-Up / Sign-In */}
           <GoogleSignInButton
-            redirectTo="/"
+            redirectTo={redirectTarget}
             disabled={isLoading}
             onError={setErrorMessage}
           />
@@ -455,5 +459,19 @@ export default function RegisterPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center text-sm text-[#6D6D6D]">
+          Loading...
+        </div>
+      }
+    >
+      <RegisterContent />
+    </Suspense>
   );
 }

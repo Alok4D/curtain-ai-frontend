@@ -2,10 +2,14 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Download, RotateCcw, AlertCircle, Sparkles } from "lucide-react";
+import { Download, RotateCcw, AlertCircle, Sparkles, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { normalizeImageToJpeg } from "@/lib/utils";
-import { useGenerateCurtainPreviewMutation } from "@/lib/feature/visualizer/visualizerApi";
+import {
+  useGenerateCurtainPreviewMutation,
+  useGetMyQuotaQuery,
+} from "@/lib/feature/visualizer/visualizerApi";
+import { useAppSelector } from "@/lib/hooks/redux";
 import {
   ConfettiCanvas,
   ConfettiCanvasHandle,
@@ -14,6 +18,7 @@ import {
   RoomAndCurtainThumbnails,
   FittingPreferences,
   ConsultationCard,
+  LoginPromptModal,
 } from "./_components";
 
 const STEPS = [
@@ -48,25 +53,68 @@ export default function GenerateImagePage() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [progress, setProgress] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
-  const [remainingImages, setRemainingImages] = useState<number>(5);
+  const [showLoginModal, setShowLoginModal] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const stepIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const progressIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
+  const { isAuthenticated, token, user } = useAppSelector(
+    (state) => state.auth,
+  );
+
   const [generateCurtainPreview] = useGenerateCurtainPreviewMutation();
+  const { data: quotaResponse, refetch: refetchQuota } = useGetMyQuotaQuery(
+    undefined,
+    { skip: !isAuthenticated || !token },
+  );
+
+  const serverQuota = quotaResponse?.data;
 
   useEffect(() => {
-    const storedRoom = sessionStorage.getItem("uploadedImageUrl");
-    const storedCurtainName = sessionStorage.getItem("selectedCurtainName");
-    const storedCurtainImg = sessionStorage.getItem("selectedCurtainImageUrl");
+    const storedRoom =
+      sessionStorage.getItem("uploadedImageUrl") ||
+      localStorage.getItem("pendingGenerateRoomImage");
+    const storedCurtainName =
+      sessionStorage.getItem("selectedCurtainName") ||
+      localStorage.getItem("pendingGenerateCurtainName");
+    const storedCurtainImg =
+      sessionStorage.getItem("selectedCurtainImageUrl") ||
+      localStorage.getItem("pendingGenerateCurtainImage");
     const storedGenerated = sessionStorage.getItem("generatedImageUrl");
+    const storedPrefs = localStorage.getItem("pendingGeneratePrefs");
 
     const frame = requestAnimationFrame(() => {
-      if (storedRoom) setRoomImage(storedRoom);
-      if (storedCurtainName) setCurtainName(storedCurtainName);
-      if (storedCurtainImg) setCurtainImage(storedCurtainImg);
+      if (storedRoom) {
+        setRoomImage(storedRoom);
+        sessionStorage.setItem("uploadedImageUrl", storedRoom);
+      }
+      if (storedCurtainName) {
+        setCurtainName(storedCurtainName);
+        sessionStorage.setItem("selectedCurtainName", storedCurtainName);
+      }
+      if (storedCurtainImg) {
+        setCurtainImage(storedCurtainImg);
+        sessionStorage.setItem("selectedCurtainImageUrl", storedCurtainImg);
+      }
       if (storedGenerated) setGeneratedImage(storedGenerated);
+      if (storedPrefs) {
+        try {
+          const parsed = JSON.parse(storedPrefs) as Record<string, string>;
+          if (parsed.drapeLength) setDrapeLength(parsed.drapeLength);
+          if (parsed.drapePosition) setDrapePosition(parsed.drapePosition);
+          if (parsed.curtainRod) setCurtainRod(parsed.curtainRod);
+          if (parsed.headerStyle) setHeaderStyle(parsed.headerStyle);
+          if (parsed.fabricOpacity) setFabricOpacity(parsed.fabricOpacity);
+          if (parsed.pleatDensity) setPleatDensity(parsed.pleatDensity);
+        } catch {
+          // Ignore invalid stored preferences
+        }
+        localStorage.removeItem("pendingGeneratePrefs");
+      }
+      localStorage.removeItem("pendingGenerateRoomImage");
+      localStorage.removeItem("pendingGenerateCurtainName");
+      localStorage.removeItem("pendingGenerateCurtainImage");
     });
 
     return () => {
@@ -76,6 +124,29 @@ export default function GenerateImagePage() {
         clearInterval(progressIntervalRef.current);
     };
   }, []);
+
+  const persistPendingStudioState = () => {
+    try {
+      if (roomImage) localStorage.setItem("pendingGenerateRoomImage", roomImage);
+      if (curtainName)
+        localStorage.setItem("pendingGenerateCurtainName", curtainName);
+      if (curtainImage)
+        localStorage.setItem("pendingGenerateCurtainImage", curtainImage);
+      localStorage.setItem(
+        "pendingGeneratePrefs",
+        JSON.stringify({
+          drapeLength,
+          drapePosition,
+          curtainRod,
+          headerStyle,
+          fabricOpacity,
+          pleatDensity,
+        }),
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
 
   const handleRoomPhotoChange = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -119,8 +190,14 @@ export default function GenerateImagePage() {
     }
   };
 
-  const handleGenerate = async () => {
+  const handleGenerate = async (skipClientAuthCheck = false) => {
     if (isGenerating) return;
+
+    if (!skipClientAuthCheck && (!isAuthenticated || !token)) {
+      persistPendingStudioState();
+      setShowLoginModal(true);
+      return;
+    }
 
     setIsGenerating(true);
     setProgress(0);
@@ -169,8 +246,8 @@ export default function GenerateImagePage() {
       setProgress(100);
       setGeneratedImage(finalImageUrl);
       sessionStorage.setItem("generatedImageUrl", finalImageUrl);
-      setRemainingImages((prev) => Math.max(0, prev - 1));
       setIsGenerating(false);
+      refetchQuota();
 
       confettiRef.current?.triggerConfetti();
     } catch (err: unknown) {
@@ -179,7 +256,17 @@ export default function GenerateImagePage() {
         clearInterval(progressIntervalRef.current);
       setProgress(0);
       setIsGenerating(false);
-      const apiErr = err as { data?: { message?: string }; message?: string };
+      const apiErr = err as {
+        status?: number;
+        data?: { message?: string };
+        message?: string;
+      };
+      if (apiErr?.status === 401) {
+        persistPendingStudioState();
+        setShowLoginModal(true);
+        toast.info("Please sign in to generate your AI curtain preview.");
+        return;
+      }
       setErrorMessage(
         apiErr?.data?.message ||
           apiErr?.message ||
@@ -304,14 +391,27 @@ export default function GenerateImagePage() {
             <div>
               <button
                 type="button"
-                onClick={handleGenerate}
-                disabled={isGenerating}
-                className="w-full h-11 px-4 rounded-md bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] hover:brightness-105 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                onClick={() => handleGenerate(false)}
+                disabled={
+                  isGenerating ||
+                  Boolean(
+                    isAuthenticated &&
+                      serverQuota &&
+                      !serverQuota.isUnlimited &&
+                      serverQuota.remaining === 0,
+                  )
+                }
+                className="w-full h-11 px-4 rounded-md bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] hover:brightness-105 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {isGenerating ? (
                   <>
                     <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
                     <span>Generating with AI…</span>
+                  </>
+                ) : !isAuthenticated || !token ? (
+                  <>
+                    <Lock className="w-4 h-4" />
+                    <span>Sign in to Generate AI Image</span>
                   </>
                 ) : generatedImage ? (
                   <>
@@ -327,9 +427,13 @@ export default function GenerateImagePage() {
               </button>
 
               <p className="text-[11px] text-[#8C93A8] text-center mt-2">
-                {remainingImages < 5
-                  ? `${remainingImages} of 5 free previews remaining`
-                  : "Up to 5 free AI previews — no sign-up needed"}
+                {!isAuthenticated || !token
+                  ? "Sign in required — 5 free AI previews included with your account"
+                  : user?.role === "admin" || serverQuota?.isUnlimited
+                    ? "Admin studio access — unlimited AI previews"
+                    : serverQuota
+                      ? `${serverQuota.remaining ?? 0} of ${serverQuota.limit ?? 5} free previews remaining`
+                      : "Up to 5 free AI previews on your account"}
               </p>
             </div>
 
@@ -378,6 +482,16 @@ export default function GenerateImagePage() {
           </aside>
         </div>
       </div>
+      <LoginPromptModal
+        isOpen={showLoginModal}
+        onClose={() => setShowLoginModal(false)}
+        onPersistState={persistPendingStudioState}
+        onAuthenticated={() => {
+          setShowLoginModal(false);
+          refetchQuota();
+          handleGenerate(true);
+        }}
+      />
     </main>
   );
 }

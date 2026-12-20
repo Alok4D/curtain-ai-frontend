@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Layers,
+  Users,
   LogOut,
   ChevronLeft,
   ChevronRight,
@@ -79,6 +80,12 @@ export function DashboardSidebar() {
       badge: null,
     },
     {
+      title: "Users & Previews",
+      icon: Users,
+      href: "/dashboard/users",
+      badge: null,
+    },
+    {
       title: "Curtain Management",
       icon: Layers,
       href: "/dashboard/curtains",
@@ -138,7 +145,10 @@ export function DashboardSidebar() {
         <div>
           <ul className="space-y-1">
             {mainMenuItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === "/dashboard"
+                  ? pathname === item.href
+                  : pathname.startsWith(item.href);
               const Icon = item.icon;
 
               return (

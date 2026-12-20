@@ -15,6 +15,7 @@ interface GoogleSignInButtonProps {
   disabled?: boolean;
   label?: string;
   onError?: (message: string | null) => void;
+  onSuccess?: () => void;
 }
 
 export default function GoogleSignInButton({
@@ -22,6 +23,7 @@ export default function GoogleSignInButton({
   disabled = false,
   label = "Continue with Google",
   onError,
+  onSuccess,
 }: GoogleSignInButtonProps) {
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -49,6 +51,11 @@ export default function GoogleSignInButton({
         );
 
         toast.success(res.message || "Signed in with Google!");
+
+        if (onSuccess) {
+          onSuccess();
+          return;
+        }
 
         if (res.data.user.role === "admin") {
           router.push("/dashboard");
