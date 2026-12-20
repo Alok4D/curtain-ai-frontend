@@ -25,10 +25,10 @@ export const CurtainCard: React.FC<CurtainCardProps> = ({
     <button
       type="button"
       onClick={onSelect}
-      className="group cursor-pointer rounded-lg border border-[#DCE2F2] bg-white p-2 w-full transition-colors duration-150 hover:border-[#6C8CFF] text-left flex flex-col"
+      className="group cursor-pointer rounded-lg border border-[#DCE2F2] bg-white overflow-hidden w-full transition-colors duration-150 hover:border-[#6C8CFF] text-left flex flex-col"
       aria-label={`Preview ${curtain.name || "curtain"} on your room`}
     >
-      <div className="relative aspect-square w-full bg-[#F3F5FC] rounded-md overflow-hidden mb-2">
+      <div className="relative aspect-square w-full bg-[#F3F5FC] overflow-hidden">
         <Image
           src={imageUrl}
           alt={curtain.name || "Curtain preview"}
@@ -48,7 +48,7 @@ export const CurtainCard: React.FC<CurtainCardProps> = ({
         )}
       </div>
 
-      <div className="px-1 pb-0.5 flex-1 flex flex-col justify-between">
+      <div className="p-3 flex-1 flex flex-col justify-between">
         <div>
           <span className="block font-semibold text-sm text-[#2D2D2D] truncate">
             {curtain.name}
@@ -58,7 +58,7 @@ export const CurtainCard: React.FC<CurtainCardProps> = ({
           </span>
         </div>
 
-        <div className="mt-2 pt-1.5 border-t border-[#F0F2FA] flex items-center justify-between text-xs font-semibold text-[#6C8CFF]">
+        <div className="mt-2 pt-2 border-t border-[#F0F2FA] flex items-center justify-between text-xs font-semibold text-[#6C8CFF]">
           <span>Preview on room</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
         </div>

@@ -44,7 +44,12 @@ function AnalysisOverlay() {
     <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 backdrop-brightness-90 z-30 select-none">
       <div className="ai-scan-beam" />
       <div className="relative z-10 flex flex-col items-center gap-2.5 px-4 text-center max-w-xs">
-        <div className="ai-orb">
+        <div
+          className="ai-orb shadow-[0_8px_24px_rgba(108,140,255,0.4)]"
+          style={{
+            background: "linear-gradient(108.36deg, #6C8CFF 12%, #CE6FFF 92%)",
+          }}
+        >
           <Sparkles className="w-5 h-5 text-white" />
         </div>
         <p key={stepIndex} className="ai-step-text text-white text-xs font-semibold">

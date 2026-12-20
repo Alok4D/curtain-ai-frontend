@@ -28,11 +28,13 @@ export const CurtainGrid: React.FC<CurtainGridProps> = ({
         {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
           <div
             key={n}
-            className="rounded-lg border border-[#DCE2F2] bg-white p-2 w-full animate-pulse"
+            className="rounded-lg border border-[#DCE2F2] bg-white overflow-hidden w-full animate-pulse"
           >
-            <div className="relative aspect-square bg-[#EEF2FF] rounded-md mb-2" />
-            <div className="h-4 bg-[#EEF2FF] rounded w-3/4 mx-1 my-1" />
-            <div className="h-3 bg-[#F3F5FC] rounded w-1/2 mx-1 mt-1" />
+            <div className="relative aspect-square bg-[#EEF2FF]" />
+            <div className="p-3 space-y-1.5">
+              <div className="h-4 bg-[#EEF2FF] rounded w-3/4" />
+              <div className="h-3 bg-[#F3F5FC] rounded w-1/2" />
+            </div>
           </div>
         ))}
       </div>

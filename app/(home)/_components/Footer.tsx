@@ -72,18 +72,16 @@ const Footer = () => {
               aria-label="Curtain AI home"
             >
               <div className="flex items-center gap-2.5 text-[#1F2937]">
-                <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] shadow-[0_6px_18px_rgba(108,140,255,0.24)] p-1.5 shrink-0">
+                <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] ">
                   <Image
-                    src="/nav-logo/Untitled-1.png"
+                    src="/footer-image/Gemini_Generated_Image_d51a3f8c27ad3d79.png"
                     width={36}
                     height={36}
                     alt="Curtain AI logo"
                     className="w-full h-full object-contain shrink-0"
                   />
                 </span>
-                <span className="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-[#2D2D2D]">
-                  Curtain AI
-                </span>
+           
               </div>
             </Link>
           </div>
