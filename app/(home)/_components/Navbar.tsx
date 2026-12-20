@@ -2,9 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Menu, X, ChevronRight, LogOut, LayoutDashboard } from "lucide-react";
 import Image from "next/image";
+import { toast } from "sonner";
+import { signOut } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
+import { logOut } from "@/lib/feature/auth/authSlice";
+import { useLogoutServerMutation } from "@/lib/feature/auth/authApi";
+import { baseApi } from "@/lib/api/baseApi";
 
 const navLinks = [
   { name: "About Us", href: "/#about-us" },
@@ -17,7 +24,33 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const { user, isAuthenticated } = useAppSelector((state) => state.auth);
+  const [logoutServer] = useLogoutServerMutation();
   const isLanding = pathname === "/";
+
+  const handleLogout = async () => {
+    setIsOpen(false);
+    try {
+      await Promise.allSettled([logoutServer().unwrap(), signOut(auth)]);
+    } catch {
+      // Ignore network/logout errors and clear client state
+    }
+    dispatch(logOut());
+    dispatch(baseApi.util.resetApiState());
+    toast.success("Logged out successfully");
+    router.push("/");
+  };
+
+  const getInitials = (name?: string) => {
+    if (!name) return "U";
+    const parts = name.trim().split(/\s+/);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+    return name.slice(0, 2).toUpperCase();
+  };
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 16);
@@ -103,13 +136,57 @@ export default function Navbar() {
               Try your room
             </Link>
 
-            <Link
-              className="hidden md:inline-flex items-center justify-center min-h-[52px] min-w-[111px] px-5 py-2.5 rounded-[8px] bg-white/10 border border-[#6C8CFF] text-[#6C8CFF] text-[16px] font-medium leading-[1.5] tracking-[-0.02em] whitespace-nowrap"
-              href="/login"
-              onClick={() => setIsOpen(false)}
-            >
-              Log In
-            </Link>
+            {isAuthenticated && user ? (
+              <div className="hidden md:flex items-center gap-2.5">
+                {user.role === "admin" && (
+                  <Link
+                    href="/dashboard"
+                    className="inline-flex items-center gap-1.5 min-h-[52px] px-4 py-2.5 rounded-[8px] bg-white/80 border border-[#6C8CFF]/40 text-[#1F2937] text-[15px] font-medium tracking-[-0.02em] whitespace-nowrap"
+                  >
+                    <LayoutDashboard className="w-4 h-4 text-[#6C8CFF]" />
+                    <span>Dashboard</span>
+                  </Link>
+                )}
+
+                <div className="inline-flex items-center gap-2.5 h-[52px] pl-2 pr-3.5 rounded-[8px] bg-white/80 border border-[#6C8CFF]/35">
+                  {user.avatarUrl ? (
+                    <Image
+                      src={user.avatarUrl}
+                      alt={user.name}
+                      width={32}
+                      height={32}
+                      unoptimized
+                      referrerPolicy="no-referrer"
+                      className="w-8 h-8 rounded-full object-cover border border-[#6C8CFF]/30"
+                    />
+                  ) : (
+                    <span className="w-8 h-8 rounded-full bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white text-xs font-bold inline-flex items-center justify-center">
+                      {getInitials(user.name)}
+                    </span>
+                  )}
+                  <span className="text-[15px] font-semibold text-[#1F2937] tracking-[-0.02em] max-w-[110px] truncate">
+                    {user.name.split(" ")[0]}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    aria-label="Log out"
+                    title="Log out"
+                    className="ml-1 p-1.5 rounded-md text-[#6D6D6D] hover:text-[#B44335] hover:bg-red-50 transition-colors cursor-pointer"
+                  >
+                    <LogOut className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <Link
+                className="hidden md:inline-flex items-center justify-center min-h-[52px] min-w-[111px] px-5 py-2.5 rounded-[8px] bg-white/10 border border-[#6C8CFF] text-[#6C8CFF] text-[16px] font-medium leading-[1.5] tracking-[-0.02em] whitespace-nowrap"
+                href="/login"
+                onClick={() => setIsOpen(false)}
+              >
+                Log In
+              </Link>
+            )}
 
             {/* Mobile Mini CTA */}
             <Link
@@ -158,13 +235,36 @@ export default function Navbar() {
               >
                 Try your room
               </Link>
-              <Link
-                href="/login"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center w-full min-h-[52px] py-2.5 px-5 rounded-[12px] bg-white/10 border border-[#6C8CFF] text-[#6C8CFF] text-[16px] font-bold tracking-[-0.02em]"
-              >
-                Log In
-              </Link>
+              {isAuthenticated && user ? (
+                <>
+                  {user.role === "admin" && (
+                    <Link
+                      href="/dashboard"
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center justify-center gap-2 w-full min-h-[52px] py-2.5 px-5 rounded-[12px] bg-[#EEF2FF] border border-[#6C8CFF]/40 text-[#1F2937] text-[16px] font-bold tracking-[-0.02em]"
+                    >
+                      <LayoutDashboard className="w-4 h-4 text-[#6C8CFF]" />
+                      <span>Dashboard</span>
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex items-center justify-center gap-2 w-full min-h-[52px] py-2.5 px-5 rounded-[12px] bg-white border border-[#E3E3E3] text-[#B44335] text-[16px] font-bold tracking-[-0.02em] cursor-pointer"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Log out ({user.name.split(" ")[0]})</span>
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-center w-full min-h-[52px] py-2.5 px-5 rounded-[12px] bg-white/10 border border-[#6C8CFF] text-[#6C8CFF] text-[16px] font-bold tracking-[-0.02em]"
+                >
+                  Log In
+                </Link>
+              )}
             </div>
           </div>
         </div>
