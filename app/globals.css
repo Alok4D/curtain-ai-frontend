@@ -381,7 +381,7 @@ button, a{
    Generate Image AI Processing Animation & Sparkles
    ======================================================== */
 .ai-generating-frame {
-  box-shadow: 0 0 0 2px rgba(0, 70, 66, 0.35), 0 0 24px rgba(0, 70, 66, 0.25);
+  box-shadow: 0 0 0 2px rgba(108, 140, 255, 0.45), 0 0 20px rgba(206, 111, 255, 0.22);
 }
 
 .ai-scan-beam {
@@ -389,7 +389,14 @@ button, a{
   left: 0;
   right: 0;
   height: 90px;
-  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0.28) 55%, transparent);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(108, 140, 255, 0.22) 40%,
+    rgba(206, 111, 255, 0.42) 50%,
+    rgba(108, 140, 255, 0.22) 60%,
+    transparent
+  );
   animation: ai-scan 2.6s ease-in-out infinite;
   pointer-events: none;
 }
@@ -436,14 +443,14 @@ button, a{
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(0, 70, 66, 0.9));
+  background: linear-gradient(135deg, rgba(108, 140, 255, 0.95) 0%, rgba(206, 111, 255, 0.95) 100%);
   animation: ai-orb-pulse 1.8s ease-in-out infinite;
 }
 
 @keyframes ai-orb-pulse {
   0%, 100% {
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 0 0 rgba(108, 140, 255, 0.45);
   }
   50% {
     transform: scale(1.08);

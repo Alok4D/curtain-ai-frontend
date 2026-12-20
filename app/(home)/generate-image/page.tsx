@@ -2,12 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import {
-  Download,
-  RotateCcw,
-  AlertCircle,
-  Sparkles,
-} from "lucide-react";
+import { Download, RotateCcw, AlertCircle, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 import { normalizeImageToJpeg } from "@/lib/utils";
 import { useGenerateCurtainPreviewMutation } from "@/lib/feature/visualizer/visualizerApi";
 import {
@@ -31,11 +27,12 @@ const STEPS = [
 
 export default function GenerateImagePage() {
   const confettiRef = useRef<ConfettiCanvasHandle>(null);
+  const roomFileInputRef = useRef<HTMLInputElement>(null);
 
   const [roomImage, setRoomImage] = useState<string>("/before_image.png");
-  const [curtainName, setCurtainName] = useState<string>("Blue Lenin");
+  const [curtainName, setCurtainName] = useState<string>("Wave Fold Curtains");
   const [curtainImage, setCurtainImage] = useState<string>(
-    "https://Curtain AI-ae.b-cdn.net/media/curtain_options/display/Generated_Image_September_04_2025_-_10_15PM.jpeg"
+    "/images/collection/curtains-drapes.png",
   );
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
 
@@ -57,26 +54,70 @@ export default function GenerateImagePage() {
   const stepIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const progressIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // RTK Query API Hook
   const [generateCurtainPreview] = useGenerateCurtainPreviewMutation();
 
   useEffect(() => {
-    // Read selections from sessionStorage
     const storedRoom = sessionStorage.getItem("uploadedImageUrl");
     const storedCurtainName = sessionStorage.getItem("selectedCurtainName");
     const storedCurtainImg = sessionStorage.getItem("selectedCurtainImageUrl");
     const storedGenerated = sessionStorage.getItem("generatedImageUrl");
 
-    if (storedRoom) setRoomImage(storedRoom);
-    if (storedCurtainName) setCurtainName(storedCurtainName);
-    if (storedCurtainImg) setCurtainImage(storedCurtainImg);
-    if (storedGenerated) setGeneratedImage(storedGenerated);
+    const frame = requestAnimationFrame(() => {
+      if (storedRoom) setRoomImage(storedRoom);
+      if (storedCurtainName) setCurtainName(storedCurtainName);
+      if (storedCurtainImg) setCurtainImage(storedCurtainImg);
+      if (storedGenerated) setGeneratedImage(storedGenerated);
+    });
 
     return () => {
+      cancelAnimationFrame(frame);
       if (stepIntervalRef.current) clearInterval(stepIntervalRef.current);
-      if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
+      if (progressIntervalRef.current)
+        clearInterval(progressIntervalRef.current);
     };
   }, []);
+
+  const handleRoomPhotoChange = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file || !file.type.startsWith("image/")) {
+      e.target.value = "";
+      return;
+    }
+
+    try {
+      const dataUrl = await normalizeImageToJpeg(file);
+      if (dataUrl) {
+        sessionStorage.setItem("uploadedImageUrl", dataUrl);
+        sessionStorage.setItem("roomImageId", Date.now().toString());
+        sessionStorage.removeItem("generatedImageUrl");
+        sessionStorage.removeItem("curtainSpecialistRecommendation");
+        setRoomImage(dataUrl);
+        setGeneratedImage(null);
+        setErrorMessage(null);
+        toast.success("Room photo updated!");
+      }
+    } catch {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target?.result as string;
+        if (dataUrl) {
+          sessionStorage.setItem("uploadedImageUrl", dataUrl);
+          sessionStorage.setItem("roomImageId", Date.now().toString());
+          sessionStorage.removeItem("generatedImageUrl");
+          sessionStorage.removeItem("curtainSpecialistRecommendation");
+          setRoomImage(dataUrl);
+          setGeneratedImage(null);
+          setErrorMessage(null);
+          toast.success("Room photo updated!");
+        }
+      };
+      reader.readAsDataURL(file);
+    } finally {
+      e.target.value = "";
+    }
+  };
 
   const handleGenerate = async () => {
     if (isGenerating) return;
@@ -86,12 +127,10 @@ export default function GenerateImagePage() {
     setStepIndex(0);
     setErrorMessage(null);
 
-    // Step message cycle interval (2800ms)
     stepIntervalRef.current = setInterval(() => {
       setStepIndex((prev) => (prev + 1) % STEPS.length);
     }, 2800);
 
-    // Smooth asymptotic progress towards 92% (every 250ms)
     progressIntervalRef.current = setInterval(() => {
       setProgress((prev) => Math.min(92, prev + (92 - prev) * 0.045 + 0.2));
     }, 250);
@@ -115,13 +154,17 @@ export default function GenerateImagePage() {
       }).unwrap();
 
       if (!result?.data?.imageUrl) {
-        throw new Error(result?.message || "Failed to generate curtain preview. Please check your image inputs.");
+        throw new Error(
+          result?.message ||
+            "Failed to generate curtain preview. Please check your image inputs.",
+        );
       }
 
       const finalImageUrl = result.data.imageUrl;
 
       if (stepIntervalRef.current) clearInterval(stepIntervalRef.current);
-      if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
+      if (progressIntervalRef.current)
+        clearInterval(progressIntervalRef.current);
 
       setProgress(100);
       setGeneratedImage(finalImageUrl);
@@ -129,15 +172,18 @@ export default function GenerateImagePage() {
       setRemainingImages((prev) => Math.max(0, prev - 1));
       setIsGenerating(false);
 
-      // Trigger Celebration
       confettiRef.current?.triggerConfetti();
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (stepIntervalRef.current) clearInterval(stepIntervalRef.current);
-      if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
+      if (progressIntervalRef.current)
+        clearInterval(progressIntervalRef.current);
       setProgress(0);
       setIsGenerating(false);
+      const apiErr = err as { data?: { message?: string }; message?: string };
       setErrorMessage(
-        err?.data?.message || err?.message || "An unexpected error occurred during image generation."
+        apiErr?.data?.message ||
+          apiErr?.message ||
+          "An unexpected error occurred during image generation.",
       );
     }
   };
@@ -163,165 +209,170 @@ export default function GenerateImagePage() {
     } catch {
       const link = document.createElement("a");
       link.href = generatedImage;
-      link.download = `curtain-room-preview.png`;
+      link.download = "curtain-room-preview.png";
       link.click();
     }
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 pt-24 md:pt-28 pb-16 font-nunito">
-      {/* Invisible Canvas for Confetti */}
+    <main className="relative min-h-screen w-full bg-white text-[#2D2D2D] font-[family-name:var(--font-nunito)] overflow-clip pt-24 md:pt-28 pb-16">
       <ConfettiCanvas ref={confettiRef} />
 
-      <div className="container mx-auto px-4 py-4 md:py-6">
-        <div className="max-w-7xl mx-auto">
-          {/* Progress Stepper */}
-          <VisualizerStepper />
+      <input
+        ref={roomFileInputRef}
+        type="file"
+        accept="image/*"
+        onChange={handleRoomPhotoChange}
+        className="hidden"
+      />
 
-          {/* Heading & Subtitle */}
-          <div className="text-center mb-4 md:mb-6">
-            <h1 className="text-xl md:text-2xl font-bold text-[#004642]">
+      {/* Subtle Ambient Theme Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 -right-48 w-[820px] h-[820px] rounded-full z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(108, 140, 255, 0.16) 0%, rgba(108, 140, 255, 0) 70%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 -left-56 w-[760px] h-[760px] rounded-full z-0"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(206, 111, 255, 0.14) 0%, rgba(206, 111, 255, 0) 70%)",
+        }}
+      />
+
+      <div className="relative z-10 max-w-[1387px] mx-auto px-4 sm:px-6 lg:px-4">
+        {/* Compact Header Row: Title + Stepper */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-6 border-b border-[#E8ECF8]">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#2D2D2D] tracking-[-0.03em]">
               See your room transformed
             </h1>
-            <p className="text-gray-500 text-sm mt-1">
+            <p className="text-xs sm:text-sm text-[#6D6D6D] mt-1">
               {generatedImage && !isGenerating
-                ? "Here is your AI curtain visualization"
-                : "One click and our AI drapes your selected curtain right into your room"}
+                ? "Compare before & after, download your preview, or fine-tune custom styling on the right."
+                : "Adjust optional fit & style on the right, then click Generate AI Image."}
             </p>
           </div>
 
-          {/* Error Alert Banner */}
-          {errorMessage && (
-            <div className="mb-5 p-4 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl text-xs md:text-sm flex items-start gap-3 shadow-xs">
-              <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-              <div className="flex-1">
-                <p className="font-semibold text-amber-950">
-                  Generation Notice
-                </p>
-                <p className="mt-0.5 leading-relaxed text-amber-800">
-                  {errorMessage}
-                </p>
-              </div>
-            </div>
-          )}
+          <VisualizerStepper />
+        </div>
 
-          {/* Main Visualizer Container */}
-          <div className="bg-white rounded-2xl shadow-md p-4 md:p-6 border border-gray-100">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_21rem] gap-5 md:gap-6 items-start">
-              {/* Left Column: Big Image Preview & Scanning Overlay */}
-              <VisualizerPreview
-                roomImage={roomImage}
-                generatedImage={generatedImage}
-                isGenerating={isGenerating}
-                stepIndex={stepIndex}
-                progress={progress}
-                steps={STEPS}
-              />
-
-              {/* Right Column: Comparison Thumbnails, Styling Controls & Actions */}
-              <div className="flex flex-col gap-4 lg:sticky lg:top-28">
-                {/* Thumbnails Row */}
-                <RoomAndCurtainThumbnails
-                  roomImage={roomImage}
-                  curtainImage={curtainImage}
-                  curtainName={curtainName}
-                />
-
-                {/* Primary Action Button */}
-                <button
-                  type="button"
-                  onClick={handleGenerate}
-                  disabled={isGenerating}
-                  className="w-full py-3.5 px-4 bg-[#004642] hover:bg-[#003431] text-white font-semibold rounded-lg flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-75"
-                >
-                  {isGenerating ? (
-                    <span className="inline-flex items-center gap-2">
-                      <svg
-                        className="animate-spin h-5 w-5 text-white"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        />
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                        />
-                      </svg>
-                      <span>Generating with AI…</span>
-                    </span>
-                  ) : generatedImage ? (
-                    <span className="inline-flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-white fill-white" />
-                      <span>Regenerate AI Image</span>
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-2">
-                     
-                      <span>Generate AI Image</span>
-                    </span>
-                  )}
-                </button>
-
-                {/* Free quota indicator */}
-                <p className="text-[11px] text-gray-400 text-center -mt-2">
-                  {remainingImages < 5
-                    ? `${remainingImages} of 5 free images remaining`
-                    : "Up to 5 free AI images — no sign-up needed"}
-                </p>
-
-                {/* Secondary Actions (Download & Try Another) when generated */}
-                {generatedImage && !isGenerating && (
-                  <div className="grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={handleDownload}
-                      className="flex items-center justify-center gap-1.5 border border-gray-200 text-gray-700 px-3 py-2.5 rounded-lg hover:bg-gray-50 text-xs font-semibold cursor-pointer transition-colors"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Download</span>
-                    </button>
-                    <Link
-                      href="/select-curtains"
-                      className="flex items-center justify-center gap-1.5 border border-gray-200 text-gray-700 px-3 py-2.5 rounded-lg hover:bg-gray-50 text-xs font-semibold transition-colors"
-                    >
-                      <RotateCcw className="w-4 h-4" />
-                      <span>Try Another</span>
-                    </Link>
-                  </div>
-                )}
-
-                {/* Collapsible Fitting & Styling Controls */}
-                <FittingPreferences
-                  showPreferences={showPreferences}
-                  setShowPreferences={setShowPreferences}
-                  drapeLength={drapeLength}
-                  setDrapeLength={setDrapeLength}
-                  drapePosition={drapePosition}
-                  setDrapePosition={setDrapePosition}
-                  curtainRod={curtainRod}
-                  setCurtainRod={setCurtainRod}
-                  headerStyle={headerStyle}
-                  setHeaderStyle={setHeaderStyle}
-                  fabricOpacity={fabricOpacity}
-                  setFabricOpacity={setFabricOpacity}
-                  pleatDensity={pleatDensity}
-                  setPleatDensity={setPleatDensity}
-                  isGenerating={isGenerating}
-                />
-
-                {/* Consultation & Booking Section */}
-                <ConsultationCard isGenerated={Boolean(generatedImage && !isGenerating)} />
-              </div>
+        {/* Error / Notice Alert */}
+        {errorMessage && (
+          <div className="mb-5 p-3.5 bg-[#FDF0EE] border border-[#F6D0CA] text-[#A43B2E] rounded-lg text-xs md:text-sm flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <p className="font-semibold">Generation Notice</p>
+              <p className="mt-0.5 leading-relaxed">{errorMessage}</p>
             </div>
           </div>
+        )}
+
+        {/* Two-Column Studio Workspace */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Column: Preview Canvas & Before/After Compare */}
+          <div className="lg:col-span-8 min-w-0">
+            <VisualizerPreview
+              roomImage={roomImage}
+              generatedImage={generatedImage}
+              curtainName={curtainName}
+              isGenerating={isGenerating}
+              stepIndex={stepIndex}
+              progress={progress}
+              steps={STEPS}
+            />
+          </div>
+
+          {/* Right Sticky Controls Panel */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24 rounded-lg border border-[#DCE2F2] bg-white p-4 space-y-4">
+            <RoomAndCurtainThumbnails
+              roomImage={roomImage}
+              curtainImage={curtainImage}
+              curtainName={curtainName}
+              onChangeRoomPhoto={() => roomFileInputRef.current?.click()}
+              isGenerating={isGenerating}
+            />
+
+            {/* Primary Generate CTA */}
+            <div>
+              <button
+                type="button"
+                onClick={handleGenerate}
+                disabled={isGenerating}
+                className="w-full h-11 px-4 rounded-md bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] hover:brightness-105 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+              >
+                {isGenerating ? (
+                  <>
+                    <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                    <span>Generating with AI…</span>
+                  </>
+                ) : generatedImage ? (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    <span>Regenerate AI Image</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    <span>Generate AI Image</span>
+                  </>
+                )}
+              </button>
+
+              <p className="text-[11px] text-[#8C93A8] text-center mt-2">
+                {remainingImages < 5
+                  ? `${remainingImages} of 5 free previews remaining`
+                  : "Up to 5 free AI previews — no sign-up needed"}
+              </p>
+            </div>
+
+            {/* Secondary Actions when preview is ready */}
+            {generatedImage && !isGenerating && (
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleDownload}
+                  className="h-10 flex items-center justify-center gap-1.5 border border-[#DCE2F2] bg-[#F8FAFF] hover:border-[#6C8CFF] text-[#2D2D2D] px-3 rounded-md text-xs font-semibold cursor-pointer transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 text-[#6C8CFF]" />
+                  <span>Download</span>
+                </button>
+                <Link
+                  href="/select-curtains"
+                  className="h-10 flex items-center justify-center gap-1.5 border border-[#DCE2F2] bg-[#F8FAFF] hover:border-[#6C8CFF] text-[#2D2D2D] px-3 rounded-md text-xs font-semibold transition-colors"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-[#6C8CFF]" />
+                  <span>Try Another</span>
+                </Link>
+              </div>
+            )}
+
+            <FittingPreferences
+              showPreferences={showPreferences}
+              setShowPreferences={setShowPreferences}
+              drapeLength={drapeLength}
+              setDrapeLength={setDrapeLength}
+              drapePosition={drapePosition}
+              setDrapePosition={setDrapePosition}
+              curtainRod={curtainRod}
+              setCurtainRod={setCurtainRod}
+              headerStyle={headerStyle}
+              setHeaderStyle={setHeaderStyle}
+              fabricOpacity={fabricOpacity}
+              setFabricOpacity={setFabricOpacity}
+              pleatDensity={pleatDensity}
+              setPleatDensity={setPleatDensity}
+              isGenerating={isGenerating}
+            />
+
+            <ConsultationCard
+              isGenerated={Boolean(generatedImage && !isGenerating)}
+            />
+          </aside>
         </div>
       </div>
     </main>

@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { Camera, Sparkles, Video, CheckCircle2 } from "lucide-react";
+import { Camera, Sparkles, CheckCircle2 } from "lucide-react";
 import type { RecommendationResponseData } from "@/lib/feature/curtain/curtainApi";
 
 interface RoomPhotoPreviewProps {
@@ -53,7 +52,7 @@ function AnalysisOverlay() {
         </p>
         <div className="w-44 h-1.5 bg-white/25 rounded-full overflow-hidden">
           <div
-            className="h-full bg-white rounded-full transition-all duration-300 ease-out"
+            className="h-full bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] rounded-full transition-all duration-300 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -156,14 +155,6 @@ export const RoomPhotoPreview: React.FC<RoomPhotoPreviewProps> = ({
               </>
             )}
           </button>
-
-          <Link
-            href="/live-try-on"
-            className="w-full h-10 px-4 rounded-md border border-[#DCE2F2] bg-[#F8FAFF] hover:border-[#6C8CFF] text-[#2D2D2D] text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
-          >
-            <Video className="w-3.5 h-3.5 text-[#6C8CFF]" />
-            <span>Switch to Live Camera AR</span>
-          </Link>
         </div>
       </div>
 

@@ -1,6 +1,5 @@
 import React from "react";
-import Link from "next/link";
-import { Upload, Camera, Sparkles } from "lucide-react";
+import { Upload } from "lucide-react";
 
 interface RoomPhotoUploaderProps {
   onUploadClick: () => void;
@@ -65,21 +64,6 @@ export const RoomPhotoUploader: React.FC<RoomPhotoUploaderProps> = ({
           Click to browse or drag &amp; drop here
         </span>
       </button>
-
-      <div className="mt-3 pt-3 border-t border-[#E8ECF8] flex flex-col gap-2">
-        <div className="flex items-center gap-1.5 text-[11px] text-[#6D6D6D]">
-          <Sparkles className="w-3.5 h-3.5 text-[#6C8CFF] shrink-0" />
-          <span>Upload first, then tap any fabric on the right to preview.</span>
-        </div>
-
-        <Link
-          href="/live-try-on"
-          className="w-full h-10 rounded-md border border-[#DCE2F2] bg-white hover:border-[#6C8CFF] text-[#2D2D2D] text-xs font-semibold flex items-center justify-center gap-2 transition-colors"
-        >
-          <Camera className="w-3.5 h-3.5 text-[#6C8CFF]" />
-          <span>Or open Live Camera AR</span>
-        </Link>
-      </div>
     </div>
   );
 };
