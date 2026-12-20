@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
@@ -14,6 +15,16 @@ const navLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const pathname = usePathname();
+  const isLanding = pathname === "/";
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -32,7 +43,13 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 w-full bg-[#004642] font-['Urbanist',sans-serif] border-b border-emerald-900/40 shadow-xs">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 w-full font-[family-name:var(--font-nunito)] transition-colors duration-200 ${
+        isLanding && !isScrolled && !isOpen
+          ? "bg-transparent border-b border-transparent"
+          : "bg-white/80 backdrop-blur-md border-b border-[#E3E3E3]/80 shadow-[0_2px_12px_rgba(108,140,255,0.08)]"
+      }`}
+    >
       <div className="max-w-[1387px] mx-auto w-full px-4 sm:px-6 lg:px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* 1. Left: Logo */}
@@ -43,16 +60,18 @@ export default function Navbar() {
               aria-label="Curtain AI home"
               onClick={() => setIsOpen(false)}
             >
-              <div className="flex items-center gap-2.5 text-white">
-                <Image
-                  src="/nav-logo/Untitled-1.png"
-                  width={36}
-                  height={36}
-                  alt="Curtain AI logo"
-                  className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0"
-                  priority
-                />
-                <span className="text-xl sm:text-2xl font-serif font-medium tracking-wide">
+              <div className="flex items-center gap-2.5 text-[#1F2937]">
+                <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] landing-gradient-bg p-1.5 shrink-0">
+                  <Image
+                    src="/nav-logo/Untitled-1.png"
+                    width={36}
+                    height={36}
+                    alt="Curtain AI logo"
+                    className="w-full h-full object-contain shrink-0"
+                    priority
+                  />
+                </span>
+                <span className="text-xl sm:text-2xl font-bold tracking-[-0.03em] text-[#2D2D2D] group-hover:text-[#6C8CFF] transition-colors">
                   Curtain AI
                 </span>
               </div>
@@ -66,27 +85,35 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="text-sm lg:text-base text-white/90 hover:text-white font-medium transition-colors hover:underline underline-offset-8 decoration-2 decoration-white/60 cursor-pointer"
+                className="text-base lg:text-[17px] text-[#1F2937] hover:text-[#6C8CFF] font-medium tracking-[-0.02em] transition-colors hover:underline underline-offset-8 decoration-2 decoration-[#6C8CFF]/70 cursor-pointer"
               >
                 {link.name}
               </Link>
             ))}
           </nav>
 
-          {/* 3. Right: Action Button & Mobile Toggle */}
+          {/* 3. Right: Action Buttons & Mobile Toggle */}
           <div className="flex items-center justify-end gap-x-3 shrink-0">
-            {/* Desktop CTA */}
+            {/* Desktop CTAs */}
             <Link
-              className="hidden md:inline-flex items-center justify-center text-xs lg:text-sm font-bold tracking-wider py-2.5 px-5 bg-white text-neutral-900 rounded-sm hover:bg-neutral-100 active:scale-95 transition-all uppercase whitespace-nowrap"
+              className="hidden md:inline-flex items-center justify-center landing-gradient-btn h-[52px] px-6 py-2.5 rounded-xl text-[16px] font-bold leading-[1.5] tracking-[-0.02em] text-white whitespace-nowrap"
               href="/select-curtains"
               onClick={(e) => handleNavClick(e, "/select-curtains")}
             >
               Try your room
             </Link>
 
+            <Link
+              className="hidden md:inline-flex items-center justify-center landing-outline-btn whitespace-nowrap"
+              href="/login"
+              onClick={() => setIsOpen(false)}
+            >
+              Log In
+            </Link>
+
             {/* Mobile Mini CTA */}
             <Link
-              className="md:hidden inline-flex items-center text-[13px] font-medium tracking-wider py-1.5 px-3 bg-white text-neutral-900 rounded-sm hover:bg-neutral-100 transition-colors whitespace-nowrap"
+              className="md:hidden inline-flex items-center justify-center landing-gradient-bg h-10 px-4 py-2 rounded-xl text-[14px] font-bold leading-[1.5] tracking-[-0.02em] text-white whitespace-nowrap"
               href="/select-curtains"
               onClick={(e) => handleNavClick(e, "/select-curtains")}
             >
@@ -97,7 +124,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden w-9 h-9 flex items-center justify-center rounded-sm bg-white/10 hover:bg-white/20 active:bg-white/25 text-white transition-colors cursor-pointer"
+              className="md:hidden w-9 h-9 flex items-center justify-center rounded-[10px] bg-white border border-[#6C8CFF]/40 text-[#6C8CFF] hover:bg-[#EEF2FF] transition-colors cursor-pointer"
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
             >
@@ -109,27 +136,34 @@ export default function Navbar() {
 
       {/* Mobile Dropdown Menu Drawer */}
       {isOpen && (
-        <div className="md:hidden bg-[#003835] border-t border-white/10 shadow-2xl transition-all duration-300">
+        <div className="md:hidden bg-white/95 backdrop-blur-md border-t border-[#E3E3E3] shadow-xl transition-all duration-300">
           <div className="px-5 pt-3 pb-6 flex flex-col space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className="flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-white/95 hover:text-white hover:bg-white/10 transition-colors"
+                className="flex items-center justify-between py-3 px-3 rounded-xl text-base font-semibold text-[#1F2937] hover:text-[#6C8CFF] hover:bg-[#EEF2FF] transition-colors tracking-[-0.02em]"
               >
                 <span>{link.name}</span>
-                <ChevronRight className="w-4 h-4 text-white/40" />
+                <ChevronRight className="w-4 h-4 text-[#6C8CFF]/60" />
               </Link>
             ))}
 
-            <div className="pt-3 mt-1 border-t border-white/10">
+            <div className="pt-3 mt-1 border-t border-[#E3E3E3] flex flex-col gap-2.5">
               <Link
                 href="/select-curtains"
                 onClick={(e) => handleNavClick(e, "/select-curtains")}
-                className="flex items-center justify-center w-full py-3 px-4 rounded-md bg-white text-[#004642] font-bold text-sm uppercase tracking-wider hover:bg-emerald-50 active:scale-[0.98] transition-all shadow-md"
+                className="flex items-center justify-center w-full py-3 px-6 landing-gradient-btn text-[16px]"
               >
                 Try your room
+              </Link>
+              <Link
+                href="/login"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center justify-center w-full landing-outline-btn"
+              >
+                Log In
               </Link>
             </div>
           </div>

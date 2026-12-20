@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Montserrat, Inter, Urbanist } from "next/font/google";
+import { Manrope, Montserrat, Inter, Urbanist, Nunito } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import ReduxProvider from "@/components/providers/ReduxProvider";
@@ -8,6 +8,12 @@ const urbanist = Urbanist({
   variable: "--font-urbanist",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+});
+
+const nunito = Nunito({
+  variable: "--font-nunito",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const manrope = Manrope({
@@ -47,7 +53,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${urbanist.variable} ${manrope.variable} ${montserrat.variable} ${inter.variable} font-urbanist antialiased`}
+        className={`${urbanist.variable} ${nunito.variable} ${manrope.variable} ${montserrat.variable} ${inter.variable} font-urbanist antialiased`}
         style={{ "--font-title": "var(--font-urbanist)" } as React.CSSProperties}
       >
         <ReduxProvider>

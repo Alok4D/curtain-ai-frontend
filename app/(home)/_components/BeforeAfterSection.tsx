@@ -11,25 +11,25 @@ export default function BeforeAfterSection() {
     <section
       id="ai-visualizer"
       aria-labelledby="compare-heading"
-      className="w-full bg-white py-12 md:py-16 scroll-mt-20 md:scroll-mt-24 font-['Urbanist',sans-serif]"
+      className="w-full bg-transparent py-12 md:py-16 scroll-mt-20 md:scroll-mt-24 font-[family-name:var(--font-nunito)]"
     >
       <div className="max-w-[1387px] mx-auto px-4 sm:px-4 lg:px-4">
         <div className="flex flex-col md:flex-row gap-10 items-center">
           
           {/* Left Column: Heading, Description & CTA */}
           <div className="w-full md:w-[45%] text-left">
-            <p className="text-xs md:text-sm font-semibold tracking-widest text-[#004642] uppercase">
+            <p className="text-sm md:text-[16px] font-medium tracking-[-0.02em] landing-gradient-text uppercase inline-block">
               Why guess?
             </p>
 
             <h2
               id="compare-heading"
-              className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#004642] mt-3 leading-tight"
+              className="text-2xl md:text-3xl lg:text-[36px] font-semibold text-[#2D2D2D] tracking-[-0.03em] mt-3 leading-[1.3]"
             >
               Drag the slider — see the difference for yourself
             </h2>
 
-            <p className="text-gray-600 text-base md:text-lg leading-relaxed mt-5">
+            <p className="text-[#6D6D6D] text-base md:text-[18px] tracking-[-0.02em] leading-[1.5] mt-5">
               Curtain AI understands your room&apos;s lighting, depth and window
               shape, so every preview looks like a real photograph — not a
               Photoshop mock-up. Compare fabrics side by side and choose with
@@ -39,7 +39,7 @@ export default function BeforeAfterSection() {
             <div className="mt-6">
               <Link
                 href="/#hero-heading"
-                className="inline-flex items-center gap-2 bg-[#004642] hover:bg-[#003431] text-white font-semibold text-sm md:text-base px-6 py-3 rounded-lg transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 landing-gradient-btn text-[16px] leading-[1.5] px-6 py-3"
               >
                 <span>Upload your room photo</span>
                 <svg
@@ -65,20 +65,20 @@ export default function BeforeAfterSection() {
           <div className="w-full md:w-[55%] flex justify-center">
             <div className="slider-section">
               <div
-                className="slider-container"
+                className="slider-container rounded-xl border border-[#E3E3E3]"
                 style={{ ["--position" as string]: `${sliderPosition}%` }}
               >
                 <div className="image-container select-none">
                   {/* Before Badge */}
                   <div className="absolute top-2 left-3 z-10 pointer-events-none">
-                    <span className="inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-sm text-xs font-medium bg-gray-700 text-white shadow-sm">
+                    <span className="inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-sm text-xs font-medium bg-[#334155] text-white shadow-sm">
                       Before
                     </span>
                   </div>
 
                   {/* After Badge */}
                   <div className="absolute top-2 right-3 z-10 pointer-events-none">
-                    <span className="inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-sm text-xs font-medium bg-[#004642] text-white shadow-sm">
+                    <span className="inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-sm text-xs font-medium bg-[#6C8CFF] text-white shadow-sm">
                       After
                     </span>
                   </div>

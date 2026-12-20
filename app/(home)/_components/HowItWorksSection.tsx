@@ -41,17 +41,17 @@ export default function HowItWorksSection() {
     <section
       id="how-it-works"
       aria-labelledby="how-heading"
-      className="bg-gray-50 font-['Urbanist',sans-serif] scroll-mt-16 md:scroll-mt-20"
+      className="bg-transparent font-[family-name:var(--font-nunito)] scroll-mt-16 md:scroll-mt-20"
     >
       <div className="w-full max-w-[1387px] mx-auto px-4 py-12 md:py-16">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-xs md:text-sm font-bold tracking-[0.15em] text-[#004642] uppercase">
-            How it works
+          <p className="text-base md:text-[18px] font-medium tracking-[-0.02em] landing-gradient-text inline-block">
+            How It Works
           </p>
           <h2
             id="how-heading"
-            className="text-2xl sm:text-3xl md:text-[34px] font-bold text-[#004642] tracking-tight mt-1.5 md:mt-2"
+            className="text-2xl sm:text-3xl md:text-[36px] font-semibold text-[#2D2D2D] tracking-[-0.03em] leading-[1.3] mt-1.5 md:mt-2"
           >
             Three steps to your perfect curtains
           </h2>
@@ -62,10 +62,10 @@ export default function HowItWorksSection() {
           {steps.map((item) => (
             <div
               key={item.step}
-              className="bg-white rounded-2xl p-6 shadow-sm text-center flex flex-col items-center"
+              className="bg-[#EEF2FF] border border-[#6C8CFF] rounded-[12px] p-6 shadow-[0_0_4px_rgba(192,192,192,0.1)] text-center flex flex-col items-center"
             >
               {/* Number Circle Badge */}
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#004642]/10 flex items-center justify-center text-[#004642] font-bold text-lg">
+              <div className="w-12 h-12 mx-auto rounded-full bg-[#6C8CFF]/15 border border-[#6C8CFF]/30 flex items-center justify-center text-[#6C8CFF] font-bold text-lg">
                 {item.step}
               </div>
 
@@ -81,12 +81,12 @@ export default function HowItWorksSection() {
               </div>
 
               {/* Step Title */}
-              <h3 className="text-lg font-bold text-[#004642] mt-3">
+              <h3 className="text-xl md:text-[22px] font-semibold text-[#1F2937] tracking-[-0.02em] leading-[1.4] mt-4">
                 {item.title}
               </h3>
 
               {/* Step Description */}
-              <p className="text-gray-600 text-sm mt-2 leading-relaxed">
+              <p className="text-[#6D6D6D] text-base tracking-[-0.02em] mt-2 leading-[1.5]">
                 {item.description}
               </p>
             </div>
