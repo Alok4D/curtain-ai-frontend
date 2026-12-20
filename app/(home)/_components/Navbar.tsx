@@ -53,11 +53,27 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      const scrollTop =
+        window.scrollY ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop ||
+        0;
+      setIsScrolled(scrollTop > 8);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    document.addEventListener("scroll", onScroll, {
+      passive: true,
+      capture: true,
+    });
+    window.addEventListener("hashchange", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("scroll", onScroll, true);
+      window.removeEventListener("hashchange", onScroll);
+    };
+  }, [pathname]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -80,7 +96,7 @@ export default function Navbar() {
       className={`fixed inset-x-0 top-0 z-50 w-full font-[family-name:var(--font-nunito)] transition-colors duration-200 ${
         isLanding && !isScrolled && !isOpen
           ? "bg-transparent border-b border-transparent"
-          : "bg-white/80 backdrop-blur-md border-b border-[#E3E3E3]/80 shadow-[0_2px_12px_rgba(108,140,255,0.08)]"
+          : "bg-white/95 backdrop-blur-md border-b border-[#E3E3E3] shadow-[0_4px_20px_rgba(108,140,255,0.10)]"
       }`}
     >
       <div className="max-w-[1387px] mx-auto w-full px-4 sm:px-6 lg:px-4">
