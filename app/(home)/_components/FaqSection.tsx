@@ -56,14 +56,14 @@ export default function FaqSection() {
     >
       <div className="max-w-[1240px] mx-auto flex flex-col gap-[40px]">
         {/* Header Area */}
-        <div className="flex flex-col items-center gap-[8px] text-center w-full">
+        <div className="text-center max-w-3xl mx-auto">
           <p
-            className="text-[18px] font-medium leading-[1.5] tracking-[-0.02em] bg-[linear-gradient(174.16deg,#6C8CFF_24.42%,#CE6FFF_101.02%)] bg-clip-text text-transparent inline-block"
+            className="text-[16px] md:text-[18px] font-medium leading-[1.5] tracking-[-0.02em] bg-[linear-gradient(172.6deg,#6C8CFF_24.42%,#CE6FFF_101.02%)] bg-clip-text text-transparent inline-block"
             style={{ WebkitTextFillColor: "transparent" }}
           >
             FAQ
           </p>
-          <h2 className="text-[28px] sm:text-[32px] font-semibold leading-[1.3] tracking-[-0.03em] text-[#1F2937]">
+          <h2 className="text-[28px] sm:text-[34px] md:text-[40px] font-semibold text-[#2D2D2D] tracking-[-0.03em] leading-[1.3] mt-2">
             Frequently Asked Questions
           </h2>
         </div>
