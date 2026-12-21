@@ -4,12 +4,6 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import ReduxProvider from "@/components/providers/ReduxProvider";
 
-const nunito = Nunito({
-  variable: "--font-nunito",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
 const urbanist = Urbanist({
   variable: "--font-urbanist",
   subsets: ["latin"],
