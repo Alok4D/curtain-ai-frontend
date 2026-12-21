@@ -21,6 +21,9 @@ function VerifyOtpContent() {
 
   const [digits, setDigits] = useState<string[]>(Array(OTP_LENGTH).fill(""));
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [expiresAt, setExpiresAt] = useState<number>(
+    () => Date.now() + RESEND_SECONDS * 1000,
+  );
   const [timeLeft, setTimeLeft] = useState<number>(RESEND_SECONDS);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -33,12 +36,23 @@ function VerifyOtpContent() {
   }, []);
 
   useEffect(() => {
-    if (timeLeft <= 0) return;
+    const syncTimer = () => {
+      const remaining = Math.max(
+        0,
+        Math.ceil((expiresAt - Date.now()) / 1000),
+      );
+      setTimeLeft(remaining);
+      return remaining;
+    };
+
+    syncTimer();
     const timer = setInterval(() => {
-      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
+      if (syncTimer() <= 0) {
+        clearInterval(timer);
+      }
+    }, 500);
     return () => clearInterval(timer);
-  }, [timeLeft]);
+  }, [expiresAt]);
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -172,6 +186,7 @@ function VerifyOtpContent() {
       const res = await resendOtp({ email }).unwrap();
       if (res.success) {
         setDigits(Array(OTP_LENGTH).fill(""));
+        setExpiresAt(Date.now() + RESEND_SECONDS * 1000);
         setTimeLeft(RESEND_SECONDS);
         setActiveIndex(0);
         inputRefs.current[0]?.focus();
@@ -213,13 +228,15 @@ function VerifyOtpContent() {
   return (
     <div className="w-full max-w-[442px] mx-auto">
       {/* Heading + Subtitle (matches Figma 8:747) */}
-      <div className="text-center mb-10 sm:mb-[46px]">
-        <h1 className="text-[28px] sm:text-[32px] font-semibold leading-[1.3] tracking-[-0.03em] text-[#1f2937]">
+      <div className="text-center mb-6 sm:mb-8 lg:mb-[46px]">
+        <h1 className="text-[24px] sm:text-[32px] font-semibold leading-[1.3] tracking-[-0.03em] text-[#1f2937]">
           Enter 6-Digit code sent <br />
           to your email
         </h1>
-        <div className="text-[15px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#6d6d6d] mt-2">
-          <p>Enter the 6-digit verification code sent to {email}.</p>
+        <div className="text-[14px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#6d6d6d] mt-2">
+          <p className="break-words">
+            Enter the 6-digit verification code sent to {email}.
+          </p>
           <p>This code will expire in</p>
           <p className="text-[#63a8ff] font-medium mt-0.5">
             {formatTime(timeLeft)}
@@ -229,7 +246,7 @@ function VerifyOtpContent() {
 
       {/* 6-Digit OTP Form (matches Figma 8:750 / 14:47) */}
       <form onSubmit={handleVerifySubmit} className="w-full">
-        <div className="flex items-center justify-between gap-2 sm:gap-[14px]">
+        <div className="flex items-center justify-between gap-1.5 sm:gap-[14px]">
           {digits.map((digit, index) => {
             const isActive = activeIndex === index;
             return (
@@ -240,6 +257,7 @@ function VerifyOtpContent() {
                 }}
                 type="text"
                 inputMode="numeric"
+                pattern="[0-9]*"
                 autoComplete="one-time-code"
                 maxLength={6}
                 value={digit}
@@ -248,7 +266,7 @@ function VerifyOtpContent() {
                 onChange={(e) => handleDigitChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
                 onPaste={handlePaste}
-                className={`w-11 h-14 sm:w-[62px] sm:h-[65px] rounded-[12px] bg-white border text-center text-xl sm:text-2xl font-bold text-[#1f2937] focus:outline-none transition-all ${
+                className={`flex-1 min-w-0 max-w-[62px] h-13 sm:h-[65px] rounded-[12px] bg-[#F7F8FC] focus:bg-white lg:bg-white border text-center text-lg sm:text-2xl font-bold text-[#1f2937] focus:outline-none transition-all ${
                   errorMessage
                     ? "border-[#ff5e5e]"
                     : isActive || digit

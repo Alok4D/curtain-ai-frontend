@@ -95,7 +95,7 @@ function LoginForm() {
   return (
     <div className="w-full">
       {/* Heading */}
-      <h1 className="text-[28px] sm:text-[32px] font-semibold leading-[1.3] tracking-[-0.03em] text-[#1f2937] text-center mb-8 sm:mb-12">
+      <h1 className="text-[24px] sm:text-[32px] font-semibold leading-[1.3] tracking-[-0.03em] text-[#1f2937] text-center mb-6 sm:mb-8 lg:mb-12">
         Log In to Your Account
       </h1>
 
@@ -123,11 +123,15 @@ function LoginForm() {
             <input
               id="login-email"
               type="email"
+              autoComplete="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              enterKeyHint="next"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="w-full h-[48px] px-4 text-[16px] leading-[1.5] tracking-[-0.02em] bg-white rounded-[8px] shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 border border-transparent focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
+              className="w-full h-[48px] px-4 text-[16px] leading-[1.5] tracking-[-0.02em] bg-[#F7F8FC] border border-[#E6E9F2] focus:bg-white lg:bg-white lg:border-transparent rounded-[8px] lg:shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
             />
           </div>
 
@@ -143,11 +147,13 @@ function LoginForm() {
               <input
                 id="login-password"
                 type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                enterKeyHint="done"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="********"
-                className="w-full h-[48px] pl-4 pr-12 text-[16px] leading-[1.5] tracking-[-0.02em] bg-white rounded-[8px] shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 border border-transparent focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
+                className="w-full h-[48px] pl-4 pr-12 text-[16px] leading-[1.5] tracking-[-0.02em] bg-[#F7F8FC] border border-[#E6E9F2] focus:bg-white lg:bg-white lg:border-transparent rounded-[8px] lg:shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
               />
               <button
                 type="button"

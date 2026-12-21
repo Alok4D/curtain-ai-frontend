@@ -136,7 +136,7 @@ function RegisterContent() {
   return (
     <div className="w-full">
       {/* Heading */}
-      <h1 className="text-[28px] sm:text-[32px] font-semibold leading-[1.3] tracking-[-0.03em] text-[#1f2937] text-center mb-8 sm:mb-10">
+      <h1 className="text-[24px] sm:text-[32px] font-semibold leading-[1.3] tracking-[-0.03em] text-[#1f2937] text-center mb-6 sm:mb-8 lg:mb-10">
         Create Your Account
       </h1>
 
@@ -152,40 +152,44 @@ function RegisterContent() {
 
       {/* Form */}
       <form onSubmit={handleSubmit} className="w-full space-y-4">
-        {/* First Name & Last Name (matches Figma 8:198) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+        {/* First Name & Last Name (matches Figma 8:198; compact 2-col on mobile too) */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-6">
           <div>
             <label
               htmlFor="signup-first-name"
-              className="block text-[15px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#1f2937] mb-2"
+              className="block text-[14px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#1f2937] mb-1.5 sm:mb-2"
             >
               First Name
             </label>
             <input
               id="signup-first-name"
               type="text"
+              autoComplete="given-name"
+              enterKeyHint="next"
               required
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               placeholder="Jon"
-              className="w-full h-[48px] px-4 text-[16px] leading-[1.5] tracking-[-0.02em] bg-white rounded-[8px] shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 border border-transparent focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
+              className="w-full h-[48px] px-3.5 sm:px-4 text-[16px] leading-[1.5] tracking-[-0.02em] bg-[#F7F8FC] border border-[#E6E9F2] focus:bg-white lg:bg-white lg:border-transparent rounded-[8px] lg:shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
             />
           </div>
 
           <div>
             <label
               htmlFor="signup-last-name"
-              className="block text-[15px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#1f2937] mb-2"
+              className="block text-[14px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#1f2937] mb-1.5 sm:mb-2"
             >
               Last Name
             </label>
             <input
               id="signup-last-name"
               type="text"
+              autoComplete="family-name"
+              enterKeyHint="next"
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
               placeholder="Snow"
-              className="w-full h-[48px] px-4 text-[16px] leading-[1.5] tracking-[-0.02em] bg-white rounded-[8px] shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 border border-transparent focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
+              className="w-full h-[48px] px-3.5 sm:px-4 text-[16px] leading-[1.5] tracking-[-0.02em] bg-[#F7F8FC] border border-[#E6E9F2] focus:bg-white lg:bg-white lg:border-transparent rounded-[8px] lg:shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
             />
           </div>
         </div>
@@ -194,18 +198,22 @@ function RegisterContent() {
         <div>
           <label
             htmlFor="signup-email"
-            className="block text-[15px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#1f2937] mb-2"
+            className="block text-[14px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#1f2937] mb-1.5 sm:mb-2"
           >
             Email address
           </label>
           <input
             id="signup-email"
             type="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            enterKeyHint="next"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
-            className="w-full h-[48px] px-4 text-[16px] leading-[1.5] tracking-[-0.02em] bg-white rounded-[8px] shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 border border-transparent focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
+            className="w-full h-[48px] px-4 text-[16px] leading-[1.5] tracking-[-0.02em] bg-[#F7F8FC] border border-[#E6E9F2] focus:bg-white lg:bg-white lg:border-transparent rounded-[8px] lg:shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
           />
         </div>
 
@@ -213,7 +221,7 @@ function RegisterContent() {
         <div>
           <label
             htmlFor="signup-password"
-            className="block text-[15px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#1f2937] mb-2"
+            className="block text-[14px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#1f2937] mb-1.5 sm:mb-2"
           >
             Password
           </label>
@@ -221,11 +229,13 @@ function RegisterContent() {
             <input
               id="signup-password"
               type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
+              enterKeyHint="next"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="********"
-              className="w-full h-[48px] pl-4 pr-12 text-[16px] leading-[1.5] tracking-[-0.02em] bg-white rounded-[8px] shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 border border-transparent focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
+              className="w-full h-[48px] pl-4 pr-12 text-[16px] leading-[1.5] tracking-[-0.02em] bg-[#F7F8FC] border border-[#E6E9F2] focus:bg-white lg:bg-white lg:border-transparent rounded-[8px] lg:shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
             />
             <button
               type="button"
@@ -246,7 +256,7 @@ function RegisterContent() {
         <div>
           <label
             htmlFor="signup-confirm-password"
-            className="block text-[15px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#1f2937] mb-2"
+            className="block text-[14px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#1f2937] mb-1.5 sm:mb-2"
           >
             Confirm Password
           </label>
@@ -254,11 +264,13 @@ function RegisterContent() {
             <input
               id="signup-confirm-password"
               type={showConfirmPassword ? "text" : "password"}
+              autoComplete="new-password"
+              enterKeyHint="done"
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="********"
-              className="w-full h-[48px] pl-4 pr-12 text-[16px] leading-[1.5] tracking-[-0.02em] bg-white rounded-[8px] shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 border border-transparent focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
+              className="w-full h-[48px] pl-4 pr-12 text-[16px] leading-[1.5] tracking-[-0.02em] bg-[#F7F8FC] border border-[#E6E9F2] focus:bg-white lg:bg-white lg:border-transparent rounded-[8px] lg:shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all"
             />
             <button
               type="button"

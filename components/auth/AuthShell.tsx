@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface AuthShellProps {
   children: React.ReactNode;
@@ -10,8 +10,26 @@ interface AuthShellProps {
 
 export default function AuthShell({ children }: AuthShellProps) {
   return (
-    <div className="min-h-screen w-full bg-[#f6f6f6] text-[#1f2937] font-[family-name:var(--font-nunito)] antialiased flex items-center justify-center px-4 py-8 sm:px-8 lg:px-12">
-      <div className="w-full max-w-[1259px] mx-auto flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16 xl:gap-[108px]">
+    <div className="min-h-dvh w-full bg-[#f6f6f6] bg-[linear-gradient(180deg,rgba(191,118,255,0.20)_0%,rgba(246,246,246,1)_38%,rgba(108,140,255,0.14)_100%)] lg:bg-none text-[#1f2937] font-[family-name:var(--font-nunito)] antialiased relative overflow-x-hidden flex flex-col lg:flex-row lg:items-center lg:justify-center px-4 py-6 sm:px-8 sm:py-8 lg:px-12">
+      {/* Mobile-Only Soft Ambient Header & Bottom Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[520px] h-[320px] rounded-full opacity-90 lg:hidden"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(206, 111, 255, 0.24) 0%, rgba(108, 140, 255, 0.16) 46%, rgba(108, 140, 255, 0) 74%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 -right-24 w-[380px] h-[380px] rounded-full opacity-75 lg:hidden"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(108, 140, 255, 0.16) 0%, rgba(206, 111, 255, 0.10) 48%, rgba(108, 140, 255, 0) 74%)",
+        }}
+      />
+
+      <div className="relative z-10 w-full max-w-[1259px] mx-auto my-auto flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-16 xl:gap-[108px]">
         {/* Left Visual Showcase Card (Figma node 8:231 + HeroSection Right Showcase) */}
         <div className="hidden lg:flex relative w-full lg:w-[48%] xl:w-[609px] lg:h-[min(857px,calc(100vh-80px))] min-h-[600px] rounded-[12px] overflow-hidden shrink-0 items-center justify-center bg-gradient-to-b from-[#bf76ff] via-[#e3e3e3] via-[48.486%] to-[#5d238f] px-6">
           {/* Figma Ambient Blur Orbs (8:232 - 8:235) */}
@@ -102,12 +120,23 @@ export default function AuthShell({ children }: AuthShellProps) {
           </div>
         </div>
 
-        {/* Right Form Column (Figma node 8:236) */}
+        {/* Right Form Column (Figma node 8:236; Mobile Option 2 Elevated Card) */}
         <div className="w-full max-w-[543px] flex flex-col items-center shrink-0">
+          {/* Mobile-Only Back to Home Pill */}
+          <div className="w-full flex items-center justify-start mb-4 lg:hidden">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 border border-[#E5E8F2] text-[13px] font-medium text-[#4B5563] active:scale-95 transition-all"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-[#6C8CFF]" />
+              <span>Home</span>
+            </Link>
+          </div>
+
           {/* Header Project Logo Centered */}
           <Link
             href="/"
-            className="inline-flex items-center justify-center mb-8 sm:mb-[37px] focus:outline-none"
+            className="inline-flex items-center justify-center mb-5 sm:mb-7 lg:mb-[37px] focus:outline-none"
             aria-label="Curtain AI home"
           >
             <Image
@@ -115,12 +144,15 @@ export default function AuthShell({ children }: AuthShellProps) {
               width={220}
               height={70}
               alt="Curtains logo"
-              className="h-12 sm:h-14 md:h-[60px] w-auto object-contain shrink-0"
+              className="h-11 sm:h-13 lg:h-[60px] w-auto object-contain shrink-0"
               priority
             />
           </Link>
 
-          <div className="w-full">{children}</div>
+          {/* Soft White Card with Light Shadow on Mobile/Tablet, Seamless Figma Surface on Desktop */}
+          <div className="w-full rounded-[20px] bg-white/95 backdrop-blur-sm border border-[#EEF0F6] p-5 sm:p-8 shadow-[0_4px_14px_rgba(108,140,255,0.07)] lg:bg-transparent lg:backdrop-blur-none lg:border-0 lg:rounded-none lg:p-0 lg:shadow-none">
+            {children}
+          </div>
         </div>
       </div>
     </div>

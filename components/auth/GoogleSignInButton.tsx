@@ -101,7 +101,7 @@ export default function GoogleSignInButton({
       type="button"
       onClick={handleGoogleSignIn}
       disabled={isBusy}
-      className="w-full h-[48px] px-4 bg-white border border-transparent hover:border-[#6C8CFF]/40 hover:bg-white/95 disabled:opacity-60 text-[#1f2937] text-[15px] sm:text-[16px] font-medium tracking-[-0.02em] rounded-[12px] flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-[0_0_2px_rgba(192,192,192,0.18)]"
+      className="w-full h-[48px] px-4 bg-[#F7F8FC] border border-[#E6E9F2] lg:bg-white lg:border-transparent hover:border-[#6C8CFF]/40 hover:bg-white disabled:opacity-60 text-[#1f2937] text-[15px] sm:text-[16px] font-medium tracking-[-0.02em] rounded-[12px] flex items-center justify-center gap-2.5 transition-all cursor-pointer lg:shadow-[0_0_2px_rgba(192,192,192,0.18)]"
     >
       {isFirebaseLoading || isBackendLoading ? (
         <>
