@@ -65,24 +65,19 @@ const Footer = () => {
         {/* ==================== FOOTER SECTION ==================== */}
         <footer className="w-full">
           {/* Top Logo Row (matches Figma 113:554) */}
-          <div className="mb-6">
+          <div className="mb-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 group focus:outline-none"
+              className="inline-flex items-center group focus:outline-none"
               aria-label="Curtain AI home"
             >
-              <div className="flex items-center gap-2.5 text-[#1F2937]">
-                <span className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] ">
-                  <Image
-                    src="/footer-image/Gemini_Generated_Image_d51a3f8c27ad3d79.png"
-                    width={36}
-                    height={36}
-                    alt="Curtain AI logo"
-                    className="w-full h-full object-contain shrink-0"
-                  />
-                </span>
-           
-              </div>
+              <Image
+                src="/footer-image/Gemini_Generated_Image_d51a3f8c27ad3d79.png"
+                width={220}
+                height={70}
+                alt="Curtains logo"
+                className="h-11 sm:h-12 md:h-14 w-auto object-contain shrink-0"
+              />
             </Link>
           </div>
 
