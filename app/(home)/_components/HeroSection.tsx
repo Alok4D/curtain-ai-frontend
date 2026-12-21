@@ -249,7 +249,7 @@ export default function HeroSection() {
 
                     {/* Base After Image */}
                     <Image
-                      src="/after_image.png"
+                      src="/hero-after.jpg"
                       alt="Room after curtain installation"
                       width={1024}
                       height={1024}
@@ -408,7 +408,7 @@ export default function HeroSection() {
 
                 {/* Animated Reveal After Image */}
                 <Image
-                  src="/after_image.png"
+                  src="/hero-after.jpg"
                   alt="Living room with AI-added curtains"
                   fill
                   priority
