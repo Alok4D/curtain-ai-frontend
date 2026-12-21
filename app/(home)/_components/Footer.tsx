@@ -45,7 +45,7 @@ const Footer = () => {
 
   return (
     <div
-      className="relative w-full bg-white text-[#1F2937] selection:bg-[#6C8CFF]/20 selection:text-[#1F2937] font-[family-name:var(--font-nunito)] overflow-hidden"
+      className="relative w-full bg-white text-[#1F2937] selection:bg-[#6C8CFF]/20 selection:text-[#1F2937] font-nunito overflow-hidden"
       style={{
         backgroundImage:
           "linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(108, 140, 255, 0.08) 55%, rgba(206, 111, 255, 0.20) 100%)",
@@ -61,31 +61,28 @@ const Footer = () => {
         }}
       />
       {/* Main Container */}
-      <div className="relative z-10 w-full max-w-[1387px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8 xl:px-10 flex flex-col justify-center pt-12 sm:pt-16 md:pt-20">
+      <div className="relative z-10 w-full max-w-[1387px] mx-auto px-4 sm:px-6 md:px-8 lg:px-8 xl:px-10 flex flex-col justify-center pt-12 sm:pt-16 md:pt-16">
         {/* ==================== FOOTER SECTION ==================== */}
         <footer className="w-full">
-          {/* Top Logo Row (matches Figma 113:554) */}
-          <div className="mb-0">
-            <Link
-              href="/"
-              className="inline-flex items-center group focus:outline-none"
-              aria-label="Curtain AI home"
-            >
-              <Image
-                src="/footer-image/Gemini_Generated_Image_d51a3f8c27ad3d79.png"
-                width={220}
-                height={70}
-                alt="Curtains logo"
-                className="h-11 sm:h-12 md:h-14 w-auto object-contain shrink-0"
-              />
-            </Link>
-          </div>
-
-          {/* Footer Content Grid (Description + Explore, Legal & Contact) */}
+          {/* Footer Content Grid (Logo + Description, Explore, Legal & Contact) */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 pb-6 sm:pb-8">
-            {/* Column 1: Brand Description & Social Links (Left) */}
+            {/* Column 1: Brand Logo, Description & Social Links (Left) */}
             <div className="md:col-span-4 lg:col-span-4 flex flex-col items-start pr-0 md:pr-4">
-              <p className="text-[#1F2937] text-[15px] sm:text-[16px] leading-[1.5] tracking-[-0.02em] font-normal max-w-sm md:max-w-[408px]">
+              <Link
+                href="/"
+                className="inline-flex items-center group focus:outline-none mb-4"
+                aria-label="Curtain AI home"
+              >
+                <Image
+                  src="/footer-image/Gemini_Generated_Image_d51a3f8c27ad3d79.png"
+                  width={220}
+                  height={70}
+                  alt="Curtains logo"
+                  className="h-11 sm:h-12 md:h-14 w-auto object-contain shrink-0"
+                />
+              </Link>
+
+              <p className="text-[#1F2937] text-[15px] sm:text-[16px] leading-normal tracking-[-0.02em] font-normal max-w-sm md:max-w-[408px]">
                 Made-to-measure curtains, sheers and blinds in Bangladesh - previewed
                 on your own windows with AI before you buy.
               </p>
@@ -186,7 +183,7 @@ const Footer = () => {
                   href="https://wa.me/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white rounded-[12px] font-semibold tracking-[-0.02em] text-[14px] sm:text-[15px] min-h-[44px] px-5 py-2.5 shadow-[0_6px_18px_rgba(108,140,255,0.24)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_26px_rgba(108,140,255,0.34),0_4px_12px_rgba(206,111,255,0.22)] active:translate-y-0 transition-all duration-200 mb-3 sm:mb-4"
+                  className="inline-flex items-center justify-center gap-2 bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white rounded-[12px] font-semibold tracking-[-0.02em] text-[14px] sm:text-[15px] min-h-11 px-5 py-2.5 shadow-[0_6px_18px_rgba(108,140,255,0.24)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_26px_rgba(108,140,255,0.34),0_4px_12px_rgba(206,111,255,0.22)] active:translate-y-0 transition-all duration-200 mb-3 sm:mb-4"
                 >
                   {/* WhatsApp Icon */}
                   <svg
@@ -207,7 +204,7 @@ const Footer = () => {
           </div>
 
           {/* Horizontal Divider Line */}
-          <div className="w-full h-[1px] bg-[#E3E3E3]" />
+          <div className="w-full h-px bg-[#E3E3E3]" />
 
           {/* Bottom Bar: Copyright */}
           <div className="py-5 sm:py-6 md:py-7 flex flex-col items-center justify-center text-center gap-1.5 text-[13px] sm:text-[14px] tracking-[-0.02em] text-[#6D6D6D]">
