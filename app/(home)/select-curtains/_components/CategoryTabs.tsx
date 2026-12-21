@@ -19,10 +19,10 @@ interface CategoryTabsProps {
 }
 
 const STANDARD_TABS: { key: Exclude<TabType, "specialist">; label: string }[] = [
+  { key: "all", label: "All" },
   { key: "curtains", label: "Curtains" },
   { key: "sheers", label: "Sheers" },
   { key: "rollers", label: "Rollers" },
-  { key: "all", label: "All" },
 ];
 
 export const CategoryTabs: React.FC<CategoryTabsProps> = ({
@@ -35,6 +35,34 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({
   onSearchChange,
   description,
 }) => {
+  const renderStandardTab = (tab: (typeof STANDARD_TABS)[number]) => {
+    const count = counts[tab.key];
+    const isActive = activeTab === tab.key;
+    return (
+      <button
+        key={tab.key}
+        type="button"
+        role="tab"
+        aria-selected={isActive}
+        onClick={() => onTabChange(tab.key)}
+        className={`px-3 py-1.5 rounded-md text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer ${
+          isActive
+            ? "bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white"
+            : "bg-white border border-transparent text-[#4B5563] hover:text-[#2D2D2D] hover:border-[#DCE2F2]"
+        }`}
+      >
+        {tab.label}
+        <span
+          className={`ml-1 text-[11px] ${
+            isActive ? "text-white/85" : "text-[#8C93A8]"
+          }`}
+        >
+          ({count})
+        </span>
+      </button>
+    );
+  };
+
   return (
     <div className="mb-4 space-y-2.5">
       <div className="rounded-lg border border-[#DCE2F2] bg-[#F8FAFF] p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -44,6 +72,8 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({
           role="tablist"
           aria-label="Curtain categories"
         >
+          {renderStandardTab(STANDARD_TABS[0])}
+
           {hasRecommendations && (
             <button
               type="button"
@@ -61,33 +91,7 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({
             </button>
           )}
 
-          {STANDARD_TABS.map((tab) => {
-            const count = counts[tab.key];
-            const isActive = activeTab === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => onTabChange(tab.key)}
-                className={`px-3 py-1.5 rounded-md text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer ${
-                  isActive
-                    ? "bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white"
-                    : "bg-white border border-transparent text-[#4B5563] hover:text-[#2D2D2D] hover:border-[#DCE2F2]"
-                }`}
-              >
-                {tab.label}
-                <span
-                  className={`ml-1 text-[11px] ${
-                    isActive ? "text-white/85" : "text-[#8C93A8]"
-                  }`}
-                >
-                  ({count})
-                </span>
-              </button>
-            );
-          })}
+          {STANDARD_TABS.slice(1).map(renderStandardTab)}
         </div>
 
         {/* Instant Search Input */}

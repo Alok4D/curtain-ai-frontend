@@ -26,7 +26,7 @@ export default function SelectCurtainsPage() {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [activeTab, setActiveTab] = useState<TabType>("curtains");
+  const [activeTab, setActiveTab] = useState<TabType>("all");
   const [searchTerm, setSearchTerm] = useState("");
   const [uploadedImageUrl, setUploadedImageUrl] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -78,7 +78,7 @@ export default function SelectCurtainsPage() {
         sessionStorage.setItem("roomImageId", Date.now().toString());
         sessionStorage.removeItem("curtainSpecialistRecommendation");
         setRecommendationData(null);
-        setActiveTab("curtains");
+        setActiveTab("all");
         setUploadedImageUrl(dataUrl);
         setErrorMsg(null);
         toast.success("Room photo updated! Pick any fabric to preview.");
@@ -92,7 +92,7 @@ export default function SelectCurtainsPage() {
           sessionStorage.setItem("roomImageId", Date.now().toString());
           sessionStorage.removeItem("curtainSpecialistRecommendation");
           setRecommendationData(null);
-          setActiveTab("curtains");
+          setActiveTab("all");
           setUploadedImageUrl(dataUrl);
           setErrorMsg(null);
           toast.success("Room photo updated! Pick any fabric to preview.");
@@ -208,7 +208,7 @@ export default function SelectCurtainsPage() {
     ) {
       baseList = fabrics[activeTab];
     } else {
-      baseList = fabrics.curtains;
+      baseList = fabrics.all;
     }
 
     const query = searchTerm.trim().toLowerCase();
