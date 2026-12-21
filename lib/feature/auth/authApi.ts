@@ -77,11 +77,26 @@ export const authApi = baseApi.injectEndpoints({
     }),
 
     forgotPassword: builder.mutation<
-      { success: boolean; message: string; data?: unknown },
+      {
+        success: boolean;
+        message: string;
+        data?: { emailSent?: boolean; devOtp?: string };
+      },
       { email: string }
     >({
       query: (data) => ({
         url: '/auth/forgot-password',
+        method: 'POST',
+        body: data,
+      }),
+    }),
+
+    verifyOtp: builder.mutation<
+      { success: boolean; message: string; data?: { resetToken: string } },
+      { email: string; otp: string }
+    >({
+      query: (data) => ({
+        url: '/auth/verify-otp',
         method: 'POST',
         body: data,
       }),
@@ -157,6 +172,7 @@ export const {
   useLogoutServerMutation,
   useRegisterMutation,
   useForgotPasswordMutation,
+  useVerifyOtpMutation,
   useResetPasswordMutation,
   useChangePasswordMutation,
   useGetMeQuery,

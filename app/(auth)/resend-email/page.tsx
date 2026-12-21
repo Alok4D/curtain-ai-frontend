@@ -40,9 +40,9 @@ export default function ResendEmailPage() {
       const normalizedEmail = data.email.trim().toLowerCase();
       const result = await forgotPassword({ email: normalizedEmail }).unwrap();
       if (result.success) {
-        toast.success(result.message || "Reset email sent!", { id: toastId });
+        toast.success(result.message || "6-digit code sent!", { id: toastId });
         router.push(
-          `/password-reset-success?email=${encodeURIComponent(normalizedEmail)}`,
+          `/verify-otp?email=${encodeURIComponent(normalizedEmail)}`,
         );
       }
     } catch (err: unknown) {

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { AlertCircle, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -12,7 +12,7 @@ import { useForgotPasswordMutation } from "@/lib/feature/auth/authApi";
 import AuthShell from "@/components/auth/AuthShell";
 
 const forgotPasswordSchema = z.object({
-  email: z.string().email({ message: "Please enter a valid email address" }),
+  email: z.string().email({ message: "*Wrong email address*" }),
 });
 
 type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;
@@ -24,10 +24,10 @@ export default function ForgotPasswordPage() {
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting, isValid },
+    formState: { errors, isSubmitting },
   } = useForm<ForgotPasswordValues>({
     resolver: zodResolver(forgotPasswordSchema),
-    mode: "onChange",
+    mode: "onSubmit",
     defaultValues: { email: "" },
   });
 
@@ -36,31 +36,34 @@ export default function ForgotPasswordPage() {
 
   const onSubmit = async (data: ForgotPasswordValues) => {
     setErrorMessage(null);
-    const toastId = toast.loading("Sending reset link...");
+    const toastId = toast.loading("Sending verification code...");
 
     try {
       const normalizedEmail = data.email.trim().toLowerCase();
       const result = await forgotPassword({ email: normalizedEmail }).unwrap();
       if (result.success) {
-        toast.success(result.message || "Reset link sent to your email!", {
-          id: toastId,
-        });
+        toast.success(
+          result.message || "6-digit verification code sent to your email!",
+          { id: toastId },
+        );
         router.push(
-          `/password-reset-success?email=${encodeURIComponent(normalizedEmail)}`,
+          `/verify-otp?email=${encodeURIComponent(normalizedEmail)}`,
         );
       }
     } catch (err: unknown) {
       const apiErr = err as { data?: { message?: string }; message?: string };
+      const rawMsg = apiErr?.data?.message || apiErr?.message;
       const msg =
-        apiErr?.data?.message ||
-        apiErr?.message ||
-        "Failed to send reset link";
+        rawMsg && rawMsg.toLowerCase().includes("not found")
+          ? "*Wrong email address*"
+          : rawMsg || "*Wrong email address*";
       setErrorMessage(msg);
-      toast.error(msg, { id: toastId });
+      toast.error(rawMsg || "Wrong email address", { id: toastId });
     }
   };
 
   const isBusy = isSubmitting || isForgotLoading;
+  const displayError = errors.email?.message || errorMessage;
 
   return (
     <AuthShell>
@@ -75,16 +78,7 @@ export default function ForgotPasswordPage() {
           </p>
         </div>
 
-        {errorMessage && (
-          <div className="mb-5 p-3.5 rounded-[8px] bg-[#FDF0EE] border border-[#F6D0CA] flex items-start gap-2.5 text-[#B44335]">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-            <p className="text-sm leading-relaxed text-[#A43B2E]">
-              {errorMessage}
-            </p>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit(onSubmit)} className="w-full">
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="w-full">
           <div>
             <label
               htmlFor="forgot-email"
@@ -94,16 +88,20 @@ export default function ForgotPasswordPage() {
             </label>
             <input
               id="forgot-email"
-              {...register("email")}
+              {...register("email", {
+                onChange: () => {
+                  if (errorMessage) setErrorMessage(null);
+                },
+              })}
               type="email"
               placeholder="name@example.com"
               className={`w-full h-[48px] px-4 text-[16px] leading-[1.5] tracking-[-0.02em] bg-white rounded-[8px] shadow-[0_0_2px_rgba(192,192,192,0.14)] text-[#1f2937] placeholder:text-[#6d6d6d]/75 border ${
-                errors.email ? "border-[#ff5e5e]" : "border-transparent"
+                displayError ? "border-[#ff4d4f]/70" : "border-transparent"
               } focus:outline-none focus:border-[#6C8CFF]/60 focus:ring-2 focus:ring-[#6C8CFF]/20 transition-all`}
             />
-            {errors.email && (
-              <p className="text-[#ff5e5e] text-xs font-medium mt-2">
-                {errors.email.message}
+            {displayError && (
+              <p className="text-[#ff4d4f] text-[15px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] mt-3">
+                {displayError}
               </p>
             )}
           </div>
@@ -111,7 +109,7 @@ export default function ForgotPasswordPage() {
           <div className="mt-[30px]">
             <button
               type="submit"
-              disabled={!isValid || isBusy}
+              disabled={isBusy}
               className="w-full h-[52px] px-6 rounded-[8px] text-[16px] font-bold leading-[1.5] tracking-[-0.02em] text-[#fafafa] flex items-center justify-center gap-2 transition-all hover:brightness-105 active:scale-[0.99] disabled:opacity-50 cursor-pointer shadow-[0_6px_18px_rgba(108,140,255,0.24)]"
               style={{
                 backgroundImage:
@@ -121,10 +119,10 @@ export default function ForgotPasswordPage() {
               {isBusy ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Sending link...</span>
+                  <span>Sending OTP...</span>
                 </>
               ) : (
-                <span>Send Reset Link</span>
+                <span>Send OTP</span>
               )}
             </button>
           </div>

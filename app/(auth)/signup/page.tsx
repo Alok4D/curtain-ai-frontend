@@ -12,6 +12,7 @@ import {
 import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
 import { setUser } from "@/lib/feature/auth/authSlice";
 import AuthShell from "@/components/auth/AuthShell";
+import AuthSuccessCard from "@/components/auth/AuthSuccessCard";
 import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
 
 function RegisterContent() {
@@ -23,11 +24,21 @@ function RegisterContent() {
     (state) => state.auth,
   );
 
+  const [successRedirect, setSuccessRedirect] = useState<string | null>(null);
+
   useEffect(() => {
-    if (isHydrated && isAuthenticated && user) {
+    if (!successRedirect && isHydrated && isAuthenticated && user) {
       router.replace(user.role === "admin" ? "/dashboard" : redirectTarget);
     }
-  }, [isHydrated, isAuthenticated, user, redirectTarget, router]);
+  }, [successRedirect, isHydrated, isAuthenticated, user, redirectTarget, router]);
+
+  useEffect(() => {
+    if (!successRedirect) return;
+    const timer = setTimeout(() => {
+      router.push(successRedirect);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [successRedirect, router]);
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -84,6 +95,7 @@ function RegisterContent() {
         }).unwrap();
 
         if (loginRes?.data?.accessToken && loginRes?.data?.user) {
+          setSuccessRedirect(redirectTarget);
           dispatch(
             setUser({
               user: loginRes.data.user,
@@ -91,7 +103,6 @@ function RegisterContent() {
             }),
           );
           toast.success("Account created! Welcome to Curtain AI.");
-          router.push(redirectTarget);
           return;
         }
       } catch {
@@ -99,7 +110,7 @@ function RegisterContent() {
       }
 
       toast.success("Account created successfully! Please log in.");
-      router.push("/login");
+      setSuccessRedirect("/login");
     } catch (err: unknown) {
       const apiErr = err as { data?: { message?: string }; message?: string };
       const msg =
@@ -110,6 +121,17 @@ function RegisterContent() {
       toast.error(msg);
     }
   };
+
+  if (successRedirect) {
+    return (
+      <AuthSuccessCard
+        title="Sign Up Successful"
+        subtitle="Your Curtain AI account has been created"
+        actionLabel="Continue"
+        onAction={() => router.push(successRedirect)}
+      />
+    );
+  }
 
   return (
     <div className="w-full">

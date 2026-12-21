@@ -9,6 +9,7 @@ import { useLoginMutation } from "@/lib/feature/auth/authApi";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
 import { setUser } from "@/lib/feature/auth/authSlice";
 import AuthShell from "@/components/auth/AuthShell";
+import AuthSuccessCard from "@/components/auth/AuthSuccessCard";
 import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
 
 function LoginForm() {
@@ -24,15 +25,24 @@ function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [successRedirect, setSuccessRedirect] = useState<string | null>(null);
 
   const [login, { isLoading }] = useLoginMutation();
   const redirectTarget = searchParams.get("redirect") || "/";
 
   useEffect(() => {
-    if (isHydrated && isAuthenticated && user) {
+    if (!successRedirect && isHydrated && isAuthenticated && user) {
       router.replace(user.role === "admin" ? "/dashboard" : redirectTarget);
     }
-  }, [isHydrated, isAuthenticated, user, redirectTarget, router]);
+  }, [successRedirect, isHydrated, isAuthenticated, user, redirectTarget, router]);
+
+  useEffect(() => {
+    if (!successRedirect) return;
+    const timer = setTimeout(() => {
+      router.push(successRedirect);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [successRedirect, router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,6 +57,10 @@ function LoginForm() {
       const res = await login({ email: email.trim(), password }).unwrap();
 
       if (res?.data?.accessToken && res?.data?.user) {
+        const destination =
+          res.data.user.role === "admin" ? "/dashboard" : redirectTarget;
+        setSuccessRedirect(destination);
+
         dispatch(
           setUser({
             user: res.data.user,
@@ -55,12 +69,6 @@ function LoginForm() {
         );
 
         toast.success(res.message || "Logged in successfully!");
-
-        if (res.data.user.role === "admin") {
-          router.push("/dashboard");
-        } else {
-          router.push(redirectTarget);
-        }
       }
     } catch (err: unknown) {
       const apiErr = err as { data?: { message?: string }; message?: string };
@@ -72,6 +80,17 @@ function LoginForm() {
       toast.error(msg);
     }
   };
+
+  if (successRedirect) {
+    return (
+      <AuthSuccessCard
+        title="Log In Successful"
+        subtitle="Welcome back to Curtain AI Studio"
+        actionLabel="Continue"
+        onAction={() => router.push(successRedirect)}
+      />
+    );
+  }
 
   return (
     <div className="w-full">
