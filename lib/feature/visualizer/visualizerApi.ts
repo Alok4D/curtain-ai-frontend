@@ -13,20 +13,39 @@ export interface GenerateVisualizerPayload {
   pleatDensity?: string;
 }
 
+export interface VisualizerQuota {
+  used: number;
+  limit: number | null;
+  remaining: number | null;
+  isUnlimited: boolean;
+}
+
 export interface GenerateVisualizerResponse {
   success: boolean;
   message?: string;
   data: {
+    id?: string;
+    _id?: string;
     imageUrl: string;
+    originalRoomUrl?: string;
     curtainName?: string;
     savedInHistory?: boolean;
-    _id?: string;
+    quota?: VisualizerQuota;
   };
+}
+
+export interface MyQuotaResponse {
+  success: boolean;
+  message?: string;
+  data: VisualizerQuota;
 }
 
 export const visualizerApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    generateCurtainPreview: builder.mutation<GenerateVisualizerResponse, GenerateVisualizerPayload>({
+    generateCurtainPreview: builder.mutation<
+      GenerateVisualizerResponse,
+      GenerateVisualizerPayload
+    >({
       query: (body) => ({
         url: '/visualizer/generate',
         method: 'POST',
@@ -34,7 +53,17 @@ export const visualizerApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['Visualizer', 'Dashboard'],
     }),
-    getRecentVisualizations: builder.query<{ success: boolean; data: any[] }, void>({
+    getMyQuota: builder.query<MyQuotaResponse, void>({
+      query: () => ({
+        url: '/visualizer/my-quota',
+        method: 'GET',
+      }),
+      providesTags: ['Visualizer', 'Auth'],
+    }),
+    getRecentVisualizations: builder.query<
+      { success: boolean; data: unknown[] },
+      void
+    >({
       query: () => ({
         url: '/visualizer/recent',
         method: 'GET',
@@ -45,4 +74,8 @@ export const visualizerApi = baseApi.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useGenerateCurtainPreviewMutation, useGetRecentVisualizationsQuery } = visualizerApi;
+export const {
+  useGenerateCurtainPreviewMutation,
+  useGetMyQuotaQuery,
+  useGetRecentVisualizationsQuery,
+} = visualizerApi;

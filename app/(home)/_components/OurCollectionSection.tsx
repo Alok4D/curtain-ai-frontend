@@ -75,18 +75,21 @@ export default function OurCollectionSection() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="w-full bg-[#F9FAFB] scroll-mt-20 md:scroll-mt-24 font-nunito"
+      className="w-full bg-transparent scroll-mt-20 md:scroll-mt-24 font-[family-name:var(--font-nunito)]"
     >
       <div className="max-w-[1387px] mx-auto px-4 sm:px-4 lg:px-4 py-12 md:py-16">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-xs md:text-sm font-semibold tracking-widest text-[#004642] uppercase">
+          <p
+            className="text-base md:text-[18px] font-medium tracking-[-0.02em] bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent inline-block"
+            style={{ WebkitTextFillColor: "transparent" }}
+          >
             Our collection
           </p>
           <h2
             id="services-heading"
-            className="text-2xl md:text-3xl lg:text-4xl font-bold text-[#004642] mt-2 leading-tight"
+            className="text-2xl md:text-3xl lg:text-[36px] font-semibold text-[#1F2937] tracking-[-0.03em] mt-2 leading-[1.3]"
           >
             Curtains, blinds &amp; motorized systems made to measure
           </h2>
@@ -95,7 +98,7 @@ export default function OurCollectionSection() {
         {/* Tab List */} 
         <div className="w-full mt-8">
           <div
-            className="flex justify-center border-b border-gray-200 mb-6"
+            className="flex justify-center border-b border-[#E3E3E3] mb-6"
             role="tablist"
             aria-label="Curtain categories"
           >
@@ -106,10 +109,10 @@ export default function OurCollectionSection() {
                 aria-selected={activeTab === idx}
                 type="button"
                 onClick={() => setActiveTab(idx)}
-                className={`py-2.5 px-4 md:px-6 -mb-px font-semibold text-sm md:text-base focus:outline-none transition-colors duration-200 cursor-pointer ${
+                className={`py-2.5 px-4 md:px-6 -mb-px font-semibold text-sm md:text-base tracking-[-0.02em] focus:outline-none transition-colors duration-200 cursor-pointer ${
                   activeTab === idx
-                    ? "border-b-2 border-[#004642] text-[#004642]"
-                    : "text-gray-500 hover:text-gray-700"
+                    ? "border-b-2 border-[#6C8CFF] text-[#6C8CFF]"
+                    : "text-[#6D6D6D] hover:text-[#1F2937]"
                 }`}
               >
                 {tab.label}
@@ -131,7 +134,7 @@ export default function OurCollectionSection() {
               {tabs[activeTab].images.map((item, index) => (
                 <div
                   key={item.src}
-                  className="aspect-square overflow-hidden rounded-xl shadow-sm bg-gray-100 relative group"
+                  className="aspect-square overflow-hidden rounded-[12px] border border-[#E3E3E3] shadow-[0_0_4px_rgba(192,192,192,0.1)] bg-white relative group"
                 >
                   <Image
                     src={item.src}

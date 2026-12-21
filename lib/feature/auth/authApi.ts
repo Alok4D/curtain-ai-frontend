@@ -1,4 +1,5 @@
 import { baseApi } from '../../api/baseApi';
+import type { IUser } from './authSlice';
 
 export interface LoginResponse {
   statusCode: number;
@@ -46,6 +47,23 @@ export const authApi = baseApi.injectEndpoints({
       invalidatesTags: ['Auth', 'Users'],
     }),
 
+    googleLogin: builder.mutation<LoginResponse, { idToken: string }>({
+      query: (data) => ({
+        url: '/auth/google',
+        method: 'POST',
+        body: data,
+      }),
+      invalidatesTags: ['Auth', 'Users'],
+    }),
+
+    logoutServer: builder.mutation<{ success: boolean; message: string }, void>({
+      query: () => ({
+        url: '/auth/logout',
+        method: 'POST',
+      }),
+      invalidatesTags: ['Auth', 'Users'],
+    }),
+
     register: builder.mutation<
       RegisterResponse,
       { name: string; email: string; password: string; phone?: string }
@@ -59,7 +77,7 @@ export const authApi = baseApi.injectEndpoints({
     }),
 
     forgotPassword: builder.mutation<
-      { success: boolean; message: string; data?: any },
+      { success: boolean; message: string; data?: unknown },
       { email: string }
     >({
       query: (data) => ({
@@ -70,7 +88,7 @@ export const authApi = baseApi.injectEndpoints({
     }),
 
     resetPassword: builder.mutation<
-      { success: boolean; message: string; data?: any },
+      { success: boolean; message: string; data?: unknown },
       { token?: string; password?: string; body?: { password: string } }
     >({
       query: (data) => {
@@ -89,7 +107,7 @@ export const authApi = baseApi.injectEndpoints({
     }),
 
     changePassword: builder.mutation<
-      { success: boolean; message: string; data?: any },
+      { success: boolean; message: string; data?: unknown },
       { oldPassword: string; newPassword: string }
     >({
       query: (data) => ({
@@ -100,7 +118,7 @@ export const authApi = baseApi.injectEndpoints({
       invalidatesTags: ['Auth'],
     }),
 
-    getMe: builder.query<{ success: boolean; message: string; data: any }, void>({
+    getMe: builder.query<{ success: boolean; message: string; data: IUser }, void>({
       query: () => ({
         url: '/users/me',
         method: 'GET',
@@ -109,7 +127,7 @@ export const authApi = baseApi.injectEndpoints({
     }),
 
     updateProfile: builder.mutation<
-      { success: boolean; message: string; data: any },
+      { success: boolean; message: string; data: IUser },
       { name?: string; phone?: string; location?: string; bio?: string; avatarUrl?: string }
     >({
       query: (data) => ({
@@ -135,6 +153,8 @@ export const authApi = baseApi.injectEndpoints({
 
 export const {
   useLoginMutation,
+  useGoogleLoginMutation,
+  useLogoutServerMutation,
   useRegisterMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,

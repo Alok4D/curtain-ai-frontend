@@ -2,13 +2,16 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Camera, Sparkles } from "lucide-react";
+import { Camera, Sparkles, CheckCircle2 } from "lucide-react";
+import type { RecommendationResponseData } from "@/lib/feature/curtain/curtainApi";
 
 interface RoomPhotoPreviewProps {
   imageUrl: string;
   onChangePhoto: () => void;
+  onDropFile?: (file: File) => void;
   onGetBestCurtains: () => void;
   isLoading: boolean;
+  recommendationData?: RecommendationResponseData | null;
 }
 
 const ANALYSIS_STEPS = [
@@ -18,25 +21,11 @@ const ANALYSIS_STEPS = [
   "Curating best fabric matches from catalog…",
 ];
 
-export const RoomPhotoPreview: React.FC<RoomPhotoPreviewProps> = ({
-  imageUrl,
-  onChangePhoto,
-  onGetBestCurtains,
-  isLoading,
-}) => {
+function AnalysisOverlay() {
   const [stepIndex, setStepIndex] = useState(0);
-  const [progress, setProgress] = useState(10);
+  const [progress, setProgress] = useState(15);
 
   useEffect(() => {
-    if (!isLoading) {
-      setProgress(0);
-      setStepIndex(0);
-      return;
-    }
-
-    setProgress(15);
-    setStepIndex(0);
-
     const stepInterval = setInterval(() => {
       setStepIndex((prev) => (prev + 1) % ANALYSIS_STEPS.length);
     }, 2400);
@@ -49,130 +38,169 @@ export const RoomPhotoPreview: React.FC<RoomPhotoPreviewProps> = ({
       clearInterval(stepInterval);
       clearInterval(progressInterval);
     };
-  }, [isLoading]);
+  }, []);
 
   return (
-    <div className="mb-8 flex flex-col items-center">
-      {/* Large Image Preview Card with AI Scanning Frame */}
+    <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 backdrop-brightness-90 z-30 select-none">
+      <div className="ai-scan-beam" />
+      <div className="relative z-10 flex flex-col items-center gap-2.5 px-4 text-center max-w-xs">
+        <div
+          className="ai-orb shadow-[0_8px_24px_rgba(108,140,255,0.4)]"
+          style={{
+            background: "linear-gradient(108.36deg, #6C8CFF 12%, #CE6FFF 92%)",
+          }}
+        >
+          <Sparkles className="w-5 h-5 text-white" />
+        </div>
+        <p key={stepIndex} className="ai-step-text text-white text-xs font-semibold">
+          {ANALYSIS_STEPS[stepIndex]}
+        </p>
+        <div className="w-44 h-1.5 bg-white/25 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] rounded-full transition-all duration-300 ease-out"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const RoomPhotoPreview: React.FC<RoomPhotoPreviewProps> = ({
+  imageUrl,
+  onChangePhoto,
+  onDropFile,
+  onGetBestCurtains,
+  isLoading,
+  recommendationData,
+}) => {
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file && onDropFile) {
+      onDropFile(file);
+    }
+  };
+
+  return (
+    <div className="space-y-3">
       <div
-        className={`relative w-full max-w-md sm:max-w-lg aspect-[16/10] rounded-2xl overflow-hidden border border-gray-200 shadow-md bg-gray-900 transition-all duration-300 group ${
-          isLoading ? "ai-generating-frame" : ""
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragging(true);
+        }}
+        onDragLeave={(e) => {
+          e.preventDefault();
+          setIsDragging(false);
+        }}
+        onDrop={handleDrop}
+        className={`rounded-lg border bg-white p-4 transition-colors ${
+          isDragging ? "border-[#6C8CFF] bg-[#EEF2FF]/40" : "border-[#DCE2F2]"
         }`}
       >
-        <Image
-          src={imageUrl}
-          alt="Your uploaded room"
-          fill
-          className="object-cover"
-          unoptimized={imageUrl.startsWith("data:")}
-          priority
-        />
+        {/* Top Row */}
+        <div className="flex items-center justify-between mb-2.5">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#2D2D2D]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#6C8CFF]" />
+            <span>Room photo ready</span>
+          </div>
+          {!isLoading && (
+            <button
+              type="button"
+              onClick={onChangePhoto}
+              className="text-xs font-semibold text-[#6C8CFF] hover:underline flex items-center gap-1 cursor-pointer"
+            >
+              <Camera className="w-3.5 h-3.5" />
+              <span>Change photo</span>
+            </button>
+          )}
+        </div>
 
-        {/* Change photo button (hidden while AI analyzing) */}
-        {!isLoading && (
+        {/* Room Photo */}
+        <div
+          className={`relative w-full aspect-[16/10] rounded-md overflow-hidden border border-[#E3E7F2] bg-[#1F2937] ${
+            isLoading ? "ai-generating-frame" : ""
+          }`}
+        >
+          <Image
+            src={imageUrl}
+            alt="Your uploaded room"
+            fill
+            className="object-cover"
+            unoptimized={imageUrl.startsWith("data:")}
+            priority
+          />
+          {isLoading && <AnalysisOverlay />}
+        </div>
+
+        {/* Quick Actions right at hand */}
+        <div className="mt-3 flex flex-col gap-2">
           <button
             type="button"
-            onClick={onChangePhoto}
-            className="absolute top-3 right-3 px-3 py-1.5 rounded-lg bg-black/60 hover:bg-black/80 text-white text-xs font-semibold backdrop-blur-xs transition-all cursor-pointer shadow-sm flex items-center gap-1.5 z-20"
+            onClick={onGetBestCurtains}
+            disabled={isLoading}
+            className="w-full h-11 px-4 rounded-md bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] hover:brightness-105 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
           >
-            <Camera className="w-3.5 h-3.5" />
-            <span>Change photo</span>
+            {isLoading ? (
+              <>
+                <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                <span>Analyzing room…</span>
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-4 h-4" />
+                <span>
+                  {recommendationData
+                    ? "Refresh AI Recommendations"
+                    : "Get AI Best Matches"}
+                </span>
+              </>
+            )}
           </button>
-        )}
-
-        {/* AI Scanning / Processing Overlay (identical to /generate-image) */}
-        {isLoading && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/45 backdrop-brightness-90 z-30 select-none">
-            {/* Sweeping scan beam */}
-            <div className="ai-scan-beam" />
-
-            {/* Twinkling sparkles */}
-            <div
-              className="ai-sparkle"
-              style={{ top: "18%", left: "14%", animationDelay: "0s" }}
-            />
-            <div
-              className="ai-sparkle"
-              style={{ top: "28%", right: "18%", animationDelay: "0.7s" }}
-            />
-            <div
-              className="ai-sparkle"
-              style={{ bottom: "24%", left: "22%", animationDelay: "1.3s" }}
-            />
-            <div
-              className="ai-sparkle"
-              style={{ bottom: "18%", right: "26%", animationDelay: "1.9s" }}
-            />
-
-            {/* Centered Orb & Status Text */}
-            <div className="relative z-10 flex flex-col items-center gap-3 px-4 text-center max-w-xs sm:max-w-sm">
-              <div className="ai-orb">
-                <Sparkles className="w-6 h-6 text-white" />
-              </div>
-
-              {/* Cycling Step Text */}
-              <p
-                key={stepIndex}
-                className="ai-step-text text-white text-xs sm:text-sm font-semibold drop-shadow"
-              >
-                {ANALYSIS_STEPS[stepIndex]}
-              </p>
-
-              {/* Progress bar */}
-              <div className="w-44 sm:w-56 h-1.5 bg-white/25 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-white rounded-full transition-all duration-300 ease-out"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-
-              <p className="text-white/80 text-[11px] sm:text-xs">
-                AI Interior Specialist analyzing your room…
-              </p>
-            </div>
-          </div>
-        )}
+        </div>
       </div>
 
-      {/* Only One Button: 'Get Best Curtains' */}
-      <div className="mt-4">
-        <button
-          type="button"
-          onClick={onGetBestCurtains}
-          disabled={isLoading}
-          className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-md bg-[#004642] text-white font-medium text-sm sm:text-base hover:bg-[#003835] active:scale-95 transition-all cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed"
-        >
-          {isLoading ? (
-            <span className="inline-flex items-center gap-2">
-              <svg
-                className="animate-spin h-5 w-5 text-white"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <circle
-                  className="opacity-25"
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                />
-                <path
-                  className="opacity-75"
-                  fill="currentColor"
-                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                />
-              </svg>
-              <span>Analyzing Room with AI…</span>
+      {/* AI Specialist Advice Panel (compact & right below preview) */}
+      {recommendationData && (
+        <div className="rounded-lg border border-[#DCE2F2] bg-[#F8FAFF] p-4 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6C8CFF]">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>AI Room Analysis</span>
             </span>
-          ) : (
-            <>
-             
-              <span>Get Best Curtains</span>
-            </>
+            {recommendationData.detectedRoom && (
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-[#DCE2F2] text-[#2D2D2D]">
+                {recommendationData.detectedRoom}
+              </span>
+            )}
+          </div>
+
+          {recommendationData.specialistAdvice && (
+            <p className="text-xs text-[#4B5563] leading-relaxed">
+              {recommendationData.specialistAdvice}
+            </p>
           )}
-        </button>
-      </div>
+
+          {recommendationData.recommendedColors?.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <span className="text-[11px] font-semibold text-[#6D6D6D]">
+                Best shades:
+              </span>
+              {recommendationData.recommendedColors.slice(0, 4).map((color) => (
+                <span
+                  key={color}
+                  className="text-[11px] px-2 py-0.5 rounded bg-white border border-[#E3E7F2] text-[#2D2D2D]"
+                >
+                  {color}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

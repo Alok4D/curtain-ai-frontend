@@ -1,28 +1,43 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Camera, RefreshCw } from "lucide-react";
 
 interface RoomAndCurtainThumbnailsProps {
   roomImage: string;
   curtainImage: string;
   curtainName: string;
+  onChangeRoomPhoto: () => void;
+  isGenerating?: boolean;
 }
 
 export function RoomAndCurtainThumbnails({
   roomImage,
   curtainImage,
   curtainName,
+  onChangeRoomPhoto,
+  isGenerating = false,
 }: RoomAndCurtainThumbnailsProps) {
-  const safeRoom = roomImage && typeof roomImage === "string" && roomImage.trim() !== "" ? roomImage.trim() : null;
+  const safeRoom =
+    roomImage && typeof roomImage === "string" && roomImage.trim() !== ""
+      ? roomImage.trim()
+      : null;
   const safeCurtain =
-    curtainImage && typeof curtainImage === "string" && curtainImage.trim() !== ""
+    curtainImage &&
+    typeof curtainImage === "string" &&
+    curtainImage.trim() !== ""
       ? curtainImage.trim()
       : "/images/collection/curtains-drapes.png";
 
   return (
-    <div className="flex gap-3">
-      {/* Your Room Thumbnail */}
-      <div className="flex-1 text-center">
-        <div className="relative w-full h-20 sm:h-24 rounded-lg overflow-hidden shadow-sm border border-gray-200 bg-gray-100">
+    <div className="grid grid-cols-2 gap-3">
+      {/* Your Room Thumbnail with quick Change */}
+      <div>
+        <button
+          type="button"
+          onClick={onChangeRoomPhoto}
+          disabled={isGenerating}
+          className="group relative w-full h-22 sm:h-24 rounded-md overflow-hidden border border-[#DCE2F2] hover:border-[#6C8CFF] bg-[#F3F5FC] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed block"
+        >
           {safeRoom ? (
             <Image
               src={safeRoom}
@@ -32,35 +47,45 @@ export function RoomAndCurtainThumbnails({
               unoptimized={safeRoom.startsWith("data:")}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-400">
+            <div className="w-full h-full flex items-center justify-center text-[11px] text-[#8C93A8]">
               No Room
             </div>
           )}
-        </div>
-        <p className="text-[11px] text-gray-500 mt-1">Your Room</p>
+          <div className="absolute inset-0 flex items-center justify-center gap-1 bg-black/50 text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+            <Camera className="w-3.5 h-3.5" />
+            <span>Change</span>
+          </div>
+        </button>
+        <p className="text-[11px] font-medium text-[#6D6D6D] mt-1.5 text-center">
+          Your Room
+        </p>
       </div>
 
-      {/* Selected Curtain Thumbnail */}
-      <div className="flex-1">
-        <Link href="/select-curtains" className="group relative block">
-          <div className="absolute inset-0 h-20 sm:h-24 flex items-center justify-center bg-black/50 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
-            <p className="text-white text-[11px] font-medium">Change</p>
-          </div>
-          <div className="relative w-full h-20 sm:h-24 rounded-lg overflow-hidden shadow-sm border border-gray-200 bg-gray-100">
-            <Image
-              src={safeCurtain}
-              alt="Selected Curtain"
-              fill
-              className="object-cover"
-              unoptimized={safeCurtain.startsWith("data:") || safeCurtain.includes("cloudinary.com")}
-            />
+      {/* Selected Curtain Thumbnail with quick Switch */}
+      <div>
+        <Link
+          href="/select-curtains"
+          className="group relative block w-full h-22 sm:h-24 rounded-md overflow-hidden border border-[#DCE2F2] hover:border-[#6C8CFF] bg-[#F3F5FC] transition-colors"
+        >
+          <Image
+            src={safeCurtain}
+            alt="Selected Curtain"
+            fill
+            className="object-cover"
+            unoptimized={
+              safeCurtain.startsWith("data:") ||
+              safeCurtain.includes("cloudinary.com")
+            }
+          />
+          <div className="absolute inset-0 flex items-center justify-center gap-1 bg-black/50 text-white text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
+            <RefreshCw className="w-3 h-3" />
+            <span>Switch</span>
           </div>
         </Link>
-        <p className="text-[11px] text-gray-500 mt-1 text-center truncate">
+        <p className="text-[11px] font-semibold text-[#2D2D2D] mt-1.5 text-center truncate">
           {curtainName || "Curtain"}
         </p>
       </div>
     </div>
   );
 }
-

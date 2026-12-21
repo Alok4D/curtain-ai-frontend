@@ -65,37 +65,41 @@ export default function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="w-full bg-[#FFFFFF] font-nunito overflow-hidden"
+      className="w-full bg-transparent font-[family-name:var(--font-nunito)] overflow-hidden"
     >
       <div className="max-w-[1387px] mx-auto px-4 sm:px-4 md:px-6 lg:px-6 xl:px-4 pt-24 pb-10 md:pt-36 md:pb-16">
         <div className="flex flex-col md:flex-row gap-8 md:gap-4 lg:gap-8 xl:gap-12 items-center">
 
           {/* Left Column: Content & Upload CTA */}
           <div className="w-full md:w-1/2 text-left">
-            <p className="text-xs md:text-sm font-semibold tracking-widest text-[#004642] uppercase">
+            <p
+              className="text-xs md:text-sm font-semibold tracking-[0.14em] bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent uppercase inline-block"
+              style={{ WebkitTextFillColor: "transparent" }}
+            >
               FREE AI VISUALIZER
             </p>
 
-            {/* H1 Heading with lime underline */}
+            {/* H1 Heading with Figma gradient typography */}
             <h1
               id="hero-heading"
-              className="text-3xl md:text-3xl lg:text-[38px] xl:text-[44px] font-bold text-[#004642] mt-3 leading-tight"
+              className="text-3xl md:text-4xl lg:text-[44px] xl:text-[52px] font-semibold tracking-[-0.03em] leading-[1.25] mt-3 bg-[linear-gradient(105deg,#6C8CFF_15%,#CE6FFF_88%)] bg-clip-text text-transparent"
+              style={{ WebkitTextFillColor: "transparent" }}
             >
               See new curtains on{" "}
-              <span className="underline decoration-[#d3c518] decoration-4 underline-offset-4">
+              <span className="underline decoration-[#9D7EFF]/75 decoration-4 underline-offset-4">
                 your own windows
               </span>{" "}
               - before you buy
             </h1>
 
             {/* Subtitle */}
-            <p className="text-gray-600 mt-5 text-base md:text-sm lg:text-base xl:text-lg mb-8 leading-relaxed">
+            <p className="text-[#6D6D6D] mt-5 text-base md:text-base lg:text-[17px] xl:text-[18px] tracking-[-0.02em] mb-8 leading-[1.5]">
               Take a photo of your room, pick a fabric, and our AI shows you
               exactly how it will look — in about 20 seconds. Free, no sign-up
               needed.
             </p>
 
-            {/* Upload Box with Animated Flowing Gradient Border */}
+            {/* Upload Box with Figma 78:860 Gradient Button Styling */}
             <div
               className={`flex flex-col items-center gap-4 w-full md:w-full lg:w-[92%] xl:w-4/5 transition-all ${
                 isDragging ? "scale-[1.02]" : ""
@@ -115,11 +119,11 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={handleBoxClick}
-                className="cta-button border-2 rounded-2xl px-5 sm:px-8 md:px-5 lg:px-8 py-4 sm:py-6 md:py-4 lg:py-6 text-black cursor-pointer w-full relative overflow-hidden gradient-border-flow"
+                className="bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white rounded-[12px] px-6 py-4 sm:py-5 md:py-4 lg:py-5 shadow-[0_6px_18px_rgba(108,140,255,0.24)] hover:-translate-y-0.5 hover:brightness-105 hover:shadow-[0_10px_26px_rgba(108,140,255,0.34),0_4px_12px_rgba(206,111,255,0.22)] active:translate-y-0 transition-all duration-200 cursor-pointer w-full relative overflow-hidden"
               >
-                <div className="flex items-center gap-3 sm:gap-5 md:gap-3.5 lg:gap-5 justify-center">
+                <div className="flex items-center gap-3 sm:gap-4 md:gap-3.5 lg:gap-4 justify-center">
                   <svg
-                    className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-black mb-0.5"
+                    className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-white mb-0.5"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -131,10 +135,10 @@ export default function HeroSection() {
                     <circle cx="12" cy="13" r="3" />
                   </svg>
                   <div className="flex flex-col items-start text-left">
-                    <span className="text-base sm:text-lg md:text-base lg:text-lg font-semibold text-neutral-900 leading-tight">
+                    <span className="text-base sm:text-lg md:text-base lg:text-[17px] font-semibold text-white leading-[1.4] tracking-[-0.02em]">
                       Upload your room photo
                     </span>
-                    <span className="text-xs sm:text-sm md:text-xs lg:text-sm text-neutral-600 font-normal mt-0.5">
+                    <span className="text-xs sm:text-sm md:text-xs lg:text-sm text-white/85 font-normal mt-0.5 tracking-[-0.01em]">
                       Free AI preview in ~20 seconds
                     </span>
                   </div>
@@ -142,9 +146,9 @@ export default function HeroSection() {
               </button>
 
               {/* Desktop Drag & Drop Hint */}
-              <div className="hidden md:flex flex-col items-center gap-1.5 text-gray-500 text-sm">
+              <div className="hidden md:flex flex-col items-center gap-1.5 text-[#6D6D6D] text-sm tracking-[-0.02em]">
                 <svg
-                  className="w-5 h-5 opacity-70"
+                  className="w-5 h-5 opacity-70 text-[#6C8CFF]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -161,7 +165,7 @@ export default function HeroSection() {
             </div>
 
             {/* Benefits List */}
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 mt-6 text-sm md:text-xs lg:text-sm text-gray-500">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 mt-6 text-sm md:text-xs lg:text-sm text-[#6D6D6D] tracking-[-0.02em]">
               <li className="flex items-center gap-1.5">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -173,7 +177,7 @@ export default function HeroSection() {
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-[#004642]"
+                  className="text-[#6C8CFF]"
                   aria-hidden="true"
                 >
                   <path d="M20 6 9 17l-5-5" />
@@ -191,7 +195,7 @@ export default function HeroSection() {
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-[#004642]"
+                  className="text-[#6C8CFF]"
                   aria-hidden="true"
                 >
                   <path d="M20 6 9 17l-5-5" />
@@ -209,7 +213,7 @@ export default function HeroSection() {
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-[#004642]"
+                  className="text-[#6C8CFF]"
                   aria-hidden="true"
                 >
                   <path d="M20 6 9 17l-5-5" />
@@ -225,27 +229,27 @@ export default function HeroSection() {
             <div className="w-full block md:hidden mt-8">
               <div className="slider-section">
                 <div
-                  className="slider-container rounded-xl overflow-hidden shadow-md border border-gray-100"
+                  className="slider-container rounded-xl overflow-hidden shadow-md border border-[#E3E3E3]"
                   style={{ ["--position" as string]: `${mobileSliderPos}%` }}
                 >
                   <div className="image-container select-none">
                     {/* Before Badge */}
                     <div className="absolute top-2 left-3 z-10 pointer-events-none">
-                      <span className="inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-sm text-xs font-medium bg-gray-700 text-white shadow-sm">
+                      <span className="inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-sm text-xs font-medium bg-[#334155] text-white shadow-sm">
                         Before
                       </span>
                     </div>
 
                     {/* After Badge */}
                     <div className="absolute top-2 right-3 z-10 pointer-events-none">
-                      <span className="inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-sm text-xs font-medium bg-[#004642] text-white shadow-sm">
+                      <span className="inline-flex items-center gap-x-1.5 py-1.5 px-3 rounded-sm text-xs font-medium bg-[#6C8CFF] text-white shadow-sm">
                         After
                       </span>
                     </div>
 
                     {/* Base After Image */}
                     <Image
-                      src="/after_image.png"
+                      src="/hero-after.jpg"
                       alt="Room after curtain installation"
                       width={1024}
                       height={1024}
@@ -385,13 +389,13 @@ export default function HeroSection() {
             </div>
 
             {/* Center Animated Arrow */}
-            <div className="text-[#004642] shrink-0 hero-arrow flex items-center justify-center">
+            <div className="text-[#6C8CFF] shrink-0 hero-arrow flex items-center justify-center">
               <ArrowRight className="w-5 h-5 lg:w-6 lg:h-6 xl:w-8 xl:h-8 stroke-[2.2]" />
             </div>
 
-            {/* Card 2: After Image (Right Tilt + Reveal Wipe Animation + Golden Glow Line + Lime Ring) */}
+            {/* Card 2: After Image (Right Tilt + Reveal Wipe Animation + Brand Glow Line + Indigo Ring) */}
             <div className="relative rounded-xl transform rotate-[3deg] lg:rotate-[4deg] xl:rotate-[6deg] hero-float hero-float-alt shrink-0">
-              <div className="relative w-[150px] lg:w-[210px] xl:w-72 h-[200px] lg:h-[280px] xl:h-96 rounded-xl overflow-hidden shadow-xl ring-2 lg:ring-3 xl:ring-4 ring-[#d3c518]/70">
+              <div className="relative w-[150px] lg:w-[210px] xl:w-72 h-[200px] lg:h-[280px] xl:h-96 rounded-xl overflow-hidden shadow-xl ring-2 lg:ring-3 xl:ring-4 ring-[#6C8CFF]/60">
                 {/* Base Before Image */}
                 <Image
                   src="/before_image.png"
@@ -404,7 +408,7 @@ export default function HeroSection() {
 
                 {/* Animated Reveal After Image */}
                 <Image
-                  src="/after_image.png"
+                  src="/hero-after.jpg"
                   alt="Living room with AI-added curtains"
                   fill
                   priority
@@ -413,12 +417,20 @@ export default function HeroSection() {
                 />
 
                 {/* Sweeping Reveal Glow Line */}
-                <div className="hero-reveal-line" aria-hidden="true" />
+                <div
+                  className="hero-reveal-line"
+                  aria-hidden="true"
+                  style={{
+                    background:
+                      "linear-gradient(to bottom, transparent, rgba(108, 140, 255, 0.95), rgba(206, 111, 255, 0.95), transparent)",
+                    boxShadow: "0 0 14px 3px rgba(108, 140, 255, 0.55)",
+                  }}
+                />
 
                 {/* AI Preview Badge with Sparkle */}
-                <span className="absolute top-2 left-2 xl:top-3 xl:left-3 bg-[#004642] text-white text-[10px] xl:text-xs font-semibold px-2 xl:px-2.5 py-0.5 xl:py-1 rounded-full shadow flex items-center gap-1 xl:gap-1.5 z-10 select-none">
+                <span className="absolute top-2 left-2 xl:top-3 xl:left-3 bg-gradient-to-r from-[#6C8CFF] to-[#CE6FFF] text-white text-[10px] xl:text-xs font-semibold px-2 xl:px-2.5 py-0.5 xl:py-1 rounded-full shadow flex items-center gap-1 xl:gap-1.5 z-10 select-none">
                   <svg
-                    className="w-3 h-3 xl:w-3.5 xl:h-3.5 fill-[#d3c518] text-[#d3c518]"
+                    className="w-3 h-3 xl:w-3.5 xl:h-3.5 fill-white text-white"
                     viewBox="0 0 24 24"
                     fill="currentColor"
                   >

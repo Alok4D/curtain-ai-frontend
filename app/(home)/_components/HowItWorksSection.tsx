@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 
 interface StepItem {
   step: number;
@@ -41,17 +40,20 @@ export default function HowItWorksSection() {
     <section
       id="how-it-works"
       aria-labelledby="how-heading"
-      className="bg-gray-50 font-nunito scroll-mt-16 md:scroll-mt-20"
+      className="relative bg-transparent font-nunito scroll-mt-16 md:scroll-mt-20"
     >
-      <div className="w-full max-w-[1387px] mx-auto px-4 py-12 md:py-16">
+      <div className="relative z-10 w-full max-w-[1387px] mx-auto px-4 pt-12 pb-12 md:pt-16 md:pb-16">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto">
-          <p className="text-xs md:text-sm font-bold tracking-[0.15em] text-[#004642] uppercase">
-            How it works
+        <div className="text-center max-w-3xl mx-auto">
+          <p
+            className="text-[16px] md:text-[18px] font-medium leading-[1.5] tracking-[-0.02em] bg-[linear-gradient(172.6deg,#6C8CFF_24.42%,#CE6FFF_101.02%)] bg-clip-text text-transparent inline-block"
+            style={{ WebkitTextFillColor: "transparent" }}
+          >
+            How It Works
           </p>
           <h2
             id="how-heading"
-            className="text-2xl sm:text-3xl md:text-[34px] font-bold text-[#004642] tracking-tight mt-1.5 md:mt-2"
+            className="text-[28px] sm:text-[34px] md:text-[40px] font-semibold text-[#2D2D2D] tracking-[-0.03em] leading-[1.3] mt-2"
           >
             Three steps to your perfect curtains
           </h2>
@@ -62,33 +64,35 @@ export default function HowItWorksSection() {
           {steps.map((item) => (
             <div
               key={item.step}
-              className="bg-white rounded-2xl p-6 shadow-sm text-center flex flex-col items-center"
+              className="p-[1px] rounded-[12px] bg-[linear-gradient(135deg,#6C8CFF_24%,#CE6FFF_100%)] shadow-[0_0_4px_rgba(192,192,192,0.15)]"
             >
-              {/* Number Circle Badge */}
-              <div className="w-12 h-12 mx-auto rounded-full bg-[#004642]/10 flex items-center justify-center text-[#004642] font-bold text-lg">
-                {item.step}
+              <div className="bg-[#EEF2FF] rounded-[11px] p-6 h-full text-center flex flex-col items-center">
+                {/* Number Circle Badge */}
+                <div className="w-12 h-12 mx-auto rounded-full bg-[#6C8CFF]/15 border border-[#6C8CFF]/30 flex items-center justify-center text-[#6C8CFF] font-bold text-lg">
+                  {item.step}
+                </div>
+
+                {/* Step Image */}
+                <div className="w-full aspect-[4/3] overflow-hidden rounded-xl mt-4 relative">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                {/* Step Title */}
+                <h3 className="text-[20px] md:text-[24px] font-semibold text-[#1F2937] tracking-[-0.02em] leading-[1.4] mt-5">
+                  {item.title}
+                </h3>
+
+                {/* Step Description */}
+                <p className="text-[#6D6D6D] text-[16px] md:text-[18px] font-normal tracking-[-0.02em] mt-2 leading-[1.5]">
+                  {item.description}
+                </p>
               </div>
-
-              {/* Step Image */}
-              <div className="w-full aspect-[4/3] overflow-hidden rounded-xl mt-4 relative">
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Step Title */}
-              <h3 className="text-lg font-bold text-[#004642] mt-3">
-                {item.title}
-              </h3>
-
-              {/* Step Description */}
-              <p className="text-gray-600 text-sm mt-2 leading-relaxed">
-                {item.description}
-              </p>
             </div>
           ))}
         </div>

@@ -14,5 +14,6 @@ export interface AuthState {
   user: IUser | null;
   token: string | null;
   isAuthenticated: boolean;
+  isHydrated: boolean;
 }
 

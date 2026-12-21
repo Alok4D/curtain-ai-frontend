@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Layers,
+  Users,
   LogOut,
   ChevronLeft,
   ChevronRight,
@@ -16,9 +17,12 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { signOut } from "firebase/auth";
+import { auth } from "@/lib/firebase";
 import { useGetMeQuery } from "@/lib/feature/auth/authApi";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
 import { logOut } from "@/lib/feature/auth/authSlice";
+import { baseApi } from "@/lib/api/baseApi";
 
 export function DashboardSidebar() {
 
@@ -50,8 +54,10 @@ export function DashboardSidebar() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await signOut(auth).catch(() => {});
     dispatch(logOut());
+    dispatch(baseApi.util.resetApiState());
     toast.success("Logged out successfully");
     router.push("/login");
   };
@@ -71,6 +77,12 @@ export function DashboardSidebar() {
       title: "Overview",
       icon: LayoutDashboard,
       href: "/dashboard",
+      badge: null,
+    },
+    {
+      title: "Users & Previews",
+      icon: Users,
+      href: "/dashboard/users",
       badge: null,
     },
     {
@@ -133,7 +145,10 @@ export function DashboardSidebar() {
         <div>
           <ul className="space-y-1">
             {mainMenuItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === "/dashboard"
+                  ? pathname === item.href
+                  : pathname.startsWith(item.href);
               const Icon = item.icon;
 
               return (

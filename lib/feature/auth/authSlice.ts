@@ -17,43 +17,48 @@ export interface AuthState {
   user: IUser | null;
   token: string | null;
   isAuthenticated: boolean;
+  isHydrated: boolean;
 }
 
-// Initial state with cookie/localStorage hydration
-const getInitialState = (): AuthState => {
-  if (typeof window === 'undefined') {
-    return {
-      user: null,
-      token: null,
-      isAuthenticated: false,
-    };
-  }
-
-  try {
-    const token = Cookies.get('accessToken') || localStorage.getItem('accessToken');
-    const storedUser = localStorage.getItem('user');
-    const user = storedUser ? JSON.parse(storedUser) : null;
-
-    return {
-      user: user || null,
-      token: token || null,
-      isAuthenticated: !!(token && user),
-    };
-  } catch {
-    return {
-      user: null,
-      token: null,
-      isAuthenticated: false,
-    };
-  }
+const initialState: AuthState = {
+  user: null,
+  token: null,
+  isAuthenticated: false,
+  isHydrated: false,
 };
-
-const initialState: AuthState = getInitialState();
 
 export const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
+    hydrateAuth: (state) => {
+      if (typeof window === 'undefined') {
+        state.isHydrated = true;
+        return;
+      }
+      try {
+        const token =
+          Cookies.get('accessToken') || localStorage.getItem('accessToken');
+        const storedUser = localStorage.getItem('user');
+        const user = storedUser ? (JSON.parse(storedUser) as IUser) : null;
+
+        if (token && user) {
+          state.user = user;
+          state.token = token;
+          state.isAuthenticated = true;
+        } else {
+          state.user = null;
+          state.token = null;
+          state.isAuthenticated = false;
+        }
+      } catch {
+        state.user = null;
+        state.token = null;
+        state.isAuthenticated = false;
+      } finally {
+        state.isHydrated = true;
+      }
+    },
     setUser: (
       state,
       action: PayloadAction<{ user: IUser; token: string }>
@@ -62,6 +67,7 @@ export const authSlice = createSlice({
       state.user = user;
       state.token = token;
       state.isAuthenticated = true;
+      state.isHydrated = true;
 
       // Persist to cookies and localStorage
       Cookies.set('accessToken', token, { expires: 7 });
@@ -69,6 +75,14 @@ export const authSlice = createSlice({
       if (typeof window !== 'undefined') {
         localStorage.setItem('accessToken', token);
         localStorage.setItem('user', JSON.stringify(user));
+      }
+    },
+    updateToken: (state, action: PayloadAction<string>) => {
+      const token = action.payload;
+      state.token = token;
+      Cookies.set('accessToken', token, { expires: 7 });
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('accessToken', token);
       }
     },
     updateUser: (state, action: PayloadAction<Partial<IUser>>) => {
@@ -83,6 +97,7 @@ export const authSlice = createSlice({
       state.user = null;
       state.token = null;
       state.isAuthenticated = false;
+      state.isHydrated = true;
 
       Cookies.remove('accessToken');
       Cookies.remove('userRole');
@@ -94,7 +109,8 @@ export const authSlice = createSlice({
   },
 });
 
-export const { setUser, updateUser, logOut } = authSlice.actions;
+export const { hydrateAuth, setUser, updateToken, updateUser, logOut } =
+  authSlice.actions;
 
 export default authSlice.reducer;
 
