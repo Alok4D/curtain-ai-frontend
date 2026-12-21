@@ -16,7 +16,7 @@ import {
   Edit3,
   Wand2,
 } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import {
   TCurtainCategory,
   useCreateCurtainMutation,

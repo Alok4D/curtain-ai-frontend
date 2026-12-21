@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Montserrat, Inter, Urbanist, Nunito } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "sonner";
+import { Toaster } from "react-hot-toast";
 import ReduxProvider from "@/components/providers/ReduxProvider";
 
 const urbanist = Urbanist({
@@ -60,7 +60,35 @@ export default function RootLayout({
           <div className="min-h-screen flex flex-col">
             <main className="flex-1">{children}</main>
           </div>
-          <Toaster richColors position="top-right" />
+          <Toaster
+            position="top-right"
+            toastOptions={{
+              duration: 3500,
+              style: {
+                fontFamily: "var(--font-nunito), sans-serif",
+                fontSize: "14px",
+                fontWeight: 500,
+                color: "#1f2937",
+                background: "#ffffff",
+                borderRadius: "12px",
+                border: "1px solid #E5E7EB",
+                boxShadow: "0 10px 28px rgba(108, 140, 255, 0.14)",
+                padding: "12px 16px",
+              },
+              success: {
+                iconTheme: {
+                  primary: "#10B981",
+                  secondary: "#ffffff",
+                },
+              },
+              error: {
+                iconTheme: {
+                  primary: "#EF4444",
+                  secondary: "#ffffff",
+                },
+              },
+            }}
+          />
         </ReduxProvider>
       </body>
     </html>

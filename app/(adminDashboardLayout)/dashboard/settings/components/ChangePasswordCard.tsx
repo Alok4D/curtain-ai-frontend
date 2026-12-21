@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import { useChangePasswordMutation } from "@/lib/feature/auth/authApi";
 
 export default function ChangePasswordCard() {

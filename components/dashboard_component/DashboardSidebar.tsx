@@ -15,7 +15,7 @@ import {
   X,
   Settings,
 } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import { cn } from "@/lib/utils";
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";

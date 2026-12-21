@@ -22,7 +22,7 @@ import {
   Home,
   Palette,
 } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import {
   useGetCurtainByIdQuery,
   useUpdateCurtainMutation,

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Download, RotateCcw, AlertCircle, Sparkles } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import { normalizeImageToJpeg } from "@/lib/utils";
 import { useGenerateCurtainPreviewMutation } from "@/lib/feature/visualizer/visualizerApi";
 import {

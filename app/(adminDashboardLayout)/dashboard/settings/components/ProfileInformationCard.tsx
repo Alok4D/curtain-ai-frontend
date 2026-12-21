@@ -11,7 +11,7 @@ import {
   ShieldCheck,
   Camera,
 } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import { useUpdateProfileMutation } from "@/lib/feature/auth/authApi";
 import { useAppDispatch } from "@/lib/hooks/redux";
 import { updateUser } from "@/lib/feature/auth/authSlice";
@@ -67,7 +67,7 @@ export default function ProfileInformationCard({ user }: ProfileInformationCardP
     reader.onload = () => {
       if (typeof reader.result === "string") {
         setAvatarPreview(reader.result);
-        toast.info("Image selected! Click 'Save changes' to apply.");
+        toast("Image selected! Click 'Save changes' to apply.");
       }
     };
     reader.readAsDataURL(file);
@@ -78,7 +78,7 @@ export default function ProfileInformationCard({ user }: ProfileInformationCardP
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
-    toast.info("Photo removed. Click 'Save changes' to apply.");
+    toast("Photo removed. Click 'Save changes' to apply.");
   };
 
   // Form submission

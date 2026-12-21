@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { X, Upload, Loader2, Sparkles, Check } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import {
   ICurtain,
   TCurtainCategory,

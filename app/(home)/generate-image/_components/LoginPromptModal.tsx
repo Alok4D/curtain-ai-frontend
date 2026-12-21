@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { X, Lock, Eye, EyeOff, Loader2, AlertCircle, Sparkles } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import { useLoginMutation } from "@/lib/feature/auth/authApi";
 import { useAppDispatch } from "@/lib/hooks/redux";
 import { setUser } from "@/lib/feature/auth/authSlice";

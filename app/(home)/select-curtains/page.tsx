@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Upload } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import { normalizeImageToJpeg } from "@/lib/utils";
 import curtainData from "@/data/curtains.json";
 import {

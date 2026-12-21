@@ -1,14 +1,12 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { ArrowLeft, MailCheck, Loader2 } from "lucide-react";
-import Image from "next/image";
+import { Check, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import { useForgotPasswordMutation } from "@/lib/feature/auth/authApi";
-import { Button } from "@/components/ui/button";
-import forgotPasswordImage from "@/public/auth/forgotPasswordImage.png";
+import AuthShell from "@/components/auth/AuthShell";
 
 function PasswordResetSuccessContent() {
   const router = useRouter();
@@ -22,10 +20,10 @@ function PasswordResetSuccessContent() {
     useForgotPasswordMutation();
 
   useEffect(() => {
-    if (timeLeft <= 0) return;
+    if (!email || timeLeft <= 0) return;
     const timer = setInterval(() => setTimeLeft((prev) => prev - 1), 1000);
     return () => clearInterval(timer);
-  }, [timeLeft]);
+  }, [email, timeLeft]);
 
   const handleResend = async () => {
     if (!email) {
@@ -52,66 +50,61 @@ function PasswordResetSuccessContent() {
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center relative overflow-hidden p-4 sm:p-6 lg:p-8 bg-white font-[family-name:var(--font-nunito)] text-[#2D2D2D]">
+    <div className="w-full max-w-[413px] mx-auto flex flex-col items-center">
+      {/* Gradient Check Circle Icon (matches Figma 8:923) */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -right-40 w-[680px] h-[680px] rounded-full"
+        className="w-[100px] h-[100px] rounded-full flex items-center justify-center shadow-[0_10px_28px_rgba(108,140,255,0.28)] mb-[25px]"
         style={{
-          background:
-            "radial-gradient(circle, rgba(108, 140, 255, 0.25) 0%, rgba(108, 140, 255, 0) 70%)",
+          backgroundImage:
+            "linear-gradient(142.29deg, rgb(108, 140, 255) 24.42%, rgb(206, 111, 255) 101.02%)",
         }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-40 w-[680px] h-[680px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(206, 111, 255, 0.22) 0%, rgba(206, 111, 255, 0) 70%)",
-        }}
-      />
+      >
+        <Check className="w-12 h-12 text-white stroke-[3.5]" />
+      </div>
 
-      <div className="relative z-10 w-full max-w-[1280px] flex flex-col lg:flex-row items-center justify-center lg:gap-16 gap-10">
-        <div className="w-full max-w-[480px] p-7 sm:p-9 flex flex-col gap-5 rounded-[20px] border border-[#6C8CFF]/25 bg-white/85 shadow-[0_12px_36px_rgba(108,140,255,0.12)] backdrop-blur-md shrink-0">
-          <Link
-            href="/forgot-password"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#6D6D6D] hover:text-[#2D2D2D] transition-colors self-start"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Back</span>
-          </Link>
+      {/* Heading + Subtitle (matches Figma 8:924) */}
+      <div className="text-center mb-[34px]">
+        <h1 className="text-[28px] sm:text-[32px] font-semibold leading-[1.3] tracking-[-0.03em] text-[#1f2937]">
+          {email ? "Reset Link Sent!" : "Password Reset Successful"}
+        </h1>
+        <p className="text-[15px] sm:text-[16px] font-normal leading-[1.5] tracking-[-0.02em] text-[#6d6d6d] mt-[7px]">
+          {email ? (
+            <>
+              We sent a password reset link to{" "}
+              <span className="font-semibold text-[#1f2937]">{email}</span>
+            </>
+          ) : (
+            "Your password has been updated"
+          )}
+        </p>
+      </div>
 
-          <div className="w-12 h-12 rounded-2xl bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] text-white flex items-center justify-center shadow-[0_6px_18px_rgba(108,140,255,0.24)]">
-            <MailCheck className="w-6 h-6" />
-          </div>
+      {/* Actions */}
+      <div className="w-full space-y-3">
+        <Link
+          href="/login"
+          className="w-full h-[52px] px-6 rounded-[12px] text-[16px] font-bold leading-[1.5] tracking-[-0.02em] text-[#fafafa] flex items-center justify-center transition-all hover:brightness-105 active:scale-[0.99] shadow-[0_6px_18px_rgba(108,140,255,0.24)]"
+          style={{
+            backgroundImage:
+              "linear-gradient(142.29deg, rgb(108, 140, 255) 24.42%, rgb(206, 111, 255) 101.02%)",
+          }}
+        >
+          Continue
+        </Link>
 
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#2D2D2D] tracking-[-0.03em] mb-2">
-              Password reset link sent!
-            </h1>
-            <p className="text-[#6D6D6D] text-sm font-normal leading-relaxed">
-              We emailed a secure reset link
-              {email ? (
-                <>
-                  {" "}
-                  to <span className="font-semibold text-[#2D2D2D]">{email}</span>
-                </>
-              ) : null}
-              . Click the link in your inbox to create a new password.
-            </p>
-          </div>
-
-          <div className="space-y-3 w-full pt-1">
+        {email && (
+          <div className="pt-2 text-center space-y-2">
             {!canResend && (
-              <p className="text-center text-sm font-semibold text-[#6C8CFF]">
-                You can resend in 0:{timeLeft < 10 ? `0${timeLeft}` : timeLeft}
+              <p className="text-sm font-medium text-[#6C8CFF]">
+                Resend available in 0:
+                {timeLeft < 10 ? `0${timeLeft}` : timeLeft}
               </p>
             )}
-
-            <Button
+            <button
               type="button"
               onClick={handleResend}
               disabled={!canResend || isResending}
-              className="w-full min-h-[48px] rounded-[12px] bg-[linear-gradient(108.36deg,#6C8CFF_12%,#CE6FFF_92%)] hover:brightness-105 disabled:opacity-50 text-white font-semibold shadow-[0_6px_18px_rgba(108,140,255,0.24)] transition-all text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full h-[46px] px-5 rounded-[12px] bg-white text-[#1f2937] text-[15px] font-semibold tracking-[-0.02em] shadow-[0_0_2px_rgba(192,192,192,0.18)] hover:bg-white/90 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer transition-all"
             >
               {isResending ? (
                 <>
@@ -119,42 +112,11 @@ function PasswordResetSuccessContent() {
                   <span>Resending...</span>
                 </>
               ) : (
-                "Resend Email"
+                <span>Resend Email</span>
               )}
-            </Button>
-
-            <Link
-              href="/login"
-              className="w-full min-h-[44px] rounded-[12px] border border-[#D9E0F5] bg-white hover:bg-[#F7F9FF] text-[#2D2D2D] font-semibold text-sm flex items-center justify-center transition-colors"
-            >
-              Return to Log In
-            </Link>
+            </button>
           </div>
-
-          <p className="text-center text-xs text-[#8C93A8] leading-relaxed">
-            Didn&apos;t receive the email? Check your spam folder or{" "}
-            <Link
-              href="/resend-email"
-              className="text-[#6C8CFF] font-medium hover:underline"
-            >
-              try another email address
-            </Link>
-            .
-          </p>
-        </div>
-
-        {/* Right Illustration */}
-        <div className="hidden md:flex items-center justify-center">
-          <div className="relative shrink-0 w-[340px] h-[370px] lg:w-[520px] lg:h-[560px]">
-            <Image
-              src={forgotPasswordImage}
-              alt="Password reset sent illustration"
-              fill
-              className="object-contain pointer-events-none"
-              priority
-            />
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );
@@ -162,14 +124,16 @@ function PasswordResetSuccessContent() {
 
 export default function PasswordResetSuccessPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center text-sm text-[#6D6D6D]">
-          Loading...
-        </div>
-      }
-    >
-      <PasswordResetSuccessContent />
-    </Suspense>
+    <AuthShell>
+      <Suspense
+        fallback={
+          <div className="w-full py-12 text-center text-sm text-[#6d6d6d]">
+            Loading...
+          </div>
+        }
+      >
+        <PasswordResetSuccessContent />
+      </Suspense>
+    </AuthShell>
   );
 }

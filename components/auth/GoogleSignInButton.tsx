@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signInWithPopup } from "firebase/auth";
 import { Loader2 } from "lucide-react";
-import { toast } from "sonner";
+import toast from "react-hot-toast";
 import { auth, googleProvider } from "@/lib/firebase";
 import { useGoogleLoginMutation } from "@/lib/feature/auth/authApi";
 import { useAppDispatch } from "@/lib/hooks/redux";
@@ -101,7 +101,7 @@ export default function GoogleSignInButton({
       type="button"
       onClick={handleGoogleSignIn}
       disabled={isBusy}
-      className="w-full min-h-[46px] py-2.5 px-4 bg-white border border-[#D9E0F5] hover:border-[#6C8CFF]/60 hover:bg-[#F7F9FF] disabled:opacity-60 text-[#2D2D2D] text-xs sm:text-sm font-semibold rounded-[12px] flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-[0_2px_10px_rgba(108,140,255,0.08)]"
+      className="w-full h-[48px] px-4 bg-white border border-transparent hover:border-[#6C8CFF]/40 hover:bg-white/95 disabled:opacity-60 text-[#1f2937] text-[15px] sm:text-[16px] font-medium tracking-[-0.02em] rounded-[12px] flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-[0_0_2px_rgba(192,192,192,0.18)]"
     >
       {isFirebaseLoading || isBackendLoading ? (
         <>
