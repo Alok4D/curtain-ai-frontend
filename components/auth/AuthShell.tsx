@@ -14,22 +14,22 @@ export default function AuthShell({ children }: AuthShellProps) {
       {/* Mobile-Only Smooth Ambient Header & Bottom Glows (no hard circular edge) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] lg:hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] lg:hidden"
         style={{
           background:
-            "radial-gradient(ellipse 95% 75% at 50% 0%, rgba(206, 111, 255, 0.22) 0%, rgba(108, 140, 255, 0.14) 45%, rgba(246, 246, 246, 0) 80%)",
+            "radial-gradient(ellipse 95% 78% at 50% 0%, rgba(206, 111, 255, 0.22) 0%, rgba(108, 140, 255, 0.14) 48%, rgba(246, 246, 246, 0) 85%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[320px] lg:hidden"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[340px] lg:hidden"
         style={{
           background:
             "radial-gradient(ellipse 85% 70% at 85% 100%, rgba(108, 140, 255, 0.14) 0%, rgba(206, 111, 255, 0.08) 45%, rgba(246, 246, 246, 0) 80%)",
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[1259px] mx-auto lg:my-auto flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-16 xl:gap-[108px]">
+      <div className="relative z-10 w-full max-w-[1259px] mx-auto my-auto flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-16 xl:gap-[108px]">
         {/* Left Visual Showcase Card (Figma node 8:231 + HeroSection Right Showcase) */}
         <div className="hidden lg:flex relative w-full lg:w-[48%] xl:w-[609px] lg:h-[min(857px,calc(100vh-80px))] min-h-[600px] rounded-[12px] overflow-hidden shrink-0 items-center justify-center bg-gradient-to-b from-[#bf76ff] via-[#e3e3e3] via-[48.486%] to-[#5d238f] px-6">
           {/* Figma Ambient Blur Orbs (8:232 - 8:235) */}

@@ -12,7 +12,7 @@ import {
 import AuthShell from "@/components/auth/AuthShell";
 
 const OTP_LENGTH = 6;
-const RESEND_SECONDS = 90; // 01:30 matches Figma 8:749
+const RESEND_SECONDS = 90;
 
 function VerifyOtpContent() {
   const router = useRouter();
@@ -227,7 +227,7 @@ function VerifyOtpContent() {
 
   return (
     <div className="w-full max-w-[442px] mx-auto">
-      {/* Heading + Subtitle (matches Figma 8:747) */}
+      {/* Heading + Subtitle*/}
       <div className="text-center mb-6 sm:mb-8 lg:mb-[46px]">
         <h1 className="text-[24px] sm:text-[32px] font-semibold leading-[1.3] tracking-[-0.03em] text-[#1f2937]">
           Enter 6-Digit code sent <br />
@@ -244,7 +244,7 @@ function VerifyOtpContent() {
         </div>
       </div>
 
-      {/* 6-Digit OTP Form (matches Figma 8:750 / 14:47) */}
+      {/* 6-Digit OTP Form  */}
       <form onSubmit={handleVerifySubmit} className="w-full">
         <div className="flex items-center justify-between gap-1.5 sm:gap-[14px]">
           {digits.map((digit, index) => {
