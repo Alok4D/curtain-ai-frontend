@@ -10,26 +10,26 @@ interface AuthShellProps {
 
 export default function AuthShell({ children }: AuthShellProps) {
   return (
-    <div className="min-h-dvh w-full bg-[#f6f6f6] bg-[linear-gradient(180deg,rgba(191,118,255,0.20)_0%,rgba(246,246,246,1)_38%,rgba(108,140,255,0.14)_100%)] lg:bg-none text-[#1f2937] font-[family-name:var(--font-nunito)] antialiased relative overflow-x-hidden flex flex-col lg:flex-row lg:items-center lg:justify-center px-4 py-6 sm:px-8 sm:py-8 lg:px-12">
-      {/* Mobile-Only Soft Ambient Header & Bottom Glows */}
+    <div className="min-h-dvh w-full bg-[#f6f6f6] text-[#1f2937] font-[family-name:var(--font-nunito)] antialiased relative overflow-x-hidden flex flex-col lg:flex-row lg:items-center lg:justify-center px-4 pt-5 pb-8 sm:px-8 sm:py-8 lg:px-12">
+      {/* Mobile-Only Smooth Ambient Header & Bottom Glows (no hard circular edge) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[520px] h-[320px] rounded-full opacity-90 lg:hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] lg:hidden"
         style={{
           background:
-            "radial-gradient(circle, rgba(206, 111, 255, 0.24) 0%, rgba(108, 140, 255, 0.16) 46%, rgba(108, 140, 255, 0) 74%)",
+            "radial-gradient(ellipse 95% 75% at 50% 0%, rgba(206, 111, 255, 0.22) 0%, rgba(108, 140, 255, 0.14) 45%, rgba(246, 246, 246, 0) 80%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -right-24 w-[380px] h-[380px] rounded-full opacity-75 lg:hidden"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[320px] lg:hidden"
         style={{
           background:
-            "radial-gradient(circle, rgba(108, 140, 255, 0.16) 0%, rgba(206, 111, 255, 0.10) 48%, rgba(108, 140, 255, 0) 74%)",
+            "radial-gradient(ellipse 85% 70% at 85% 100%, rgba(108, 140, 255, 0.14) 0%, rgba(206, 111, 255, 0.08) 45%, rgba(246, 246, 246, 0) 80%)",
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[1259px] mx-auto my-auto flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-16 xl:gap-[108px]">
+      <div className="relative z-10 w-full max-w-[1259px] mx-auto lg:my-auto flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-16 xl:gap-[108px]">
         {/* Left Visual Showcase Card (Figma node 8:231 + HeroSection Right Showcase) */}
         <div className="hidden lg:flex relative w-full lg:w-[48%] xl:w-[609px] lg:h-[min(857px,calc(100vh-80px))] min-h-[600px] rounded-[12px] overflow-hidden shrink-0 items-center justify-center bg-gradient-to-b from-[#bf76ff] via-[#e3e3e3] via-[48.486%] to-[#5d238f] px-6">
           {/* Figma Ambient Blur Orbs (8:232 - 8:235) */}
@@ -133,10 +133,10 @@ export default function AuthShell({ children }: AuthShellProps) {
             </Link>
           </div>
 
-          {/* Header Project Logo Centered */}
+          {/* Header Project Logo Centered (cleanly above the card on mobile) */}
           <Link
             href="/"
-            className="inline-flex items-center justify-center mb-5 sm:mb-7 lg:mb-[37px] focus:outline-none"
+            className="inline-flex items-center justify-center mb-6 sm:mb-7 lg:mb-[37px] focus:outline-none"
             aria-label="Curtain AI home"
           >
             <Image
