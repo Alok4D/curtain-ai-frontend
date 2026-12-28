@@ -2,12 +2,12 @@ import Link from "next/link";
 
 const VirtualTryOnHero = () => {
   return (
-    <section className="w-full bg-transparent pt-4 pb-6 md:pb-12 font-[family-name:var(--font-nunito)]">
+    <section className="w-full bg-transparent pt-4 pb-6 md:pb-12 font-nunito">
       <div className="max-w-[1387px] mx-auto px-4 sm:px-4 lg:px-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Video Column (right on desktop, top on mobile) */}
           <div className="order-1 lg:order-2 lg:col-span-7 flex justify-center lg:justify-end">
-            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[12px] border border-[#E3E3E3] shadow-[0_0_8px_rgba(108,140,255,0.08)]">
+            <div className="relative aspect-3/2 w-full overflow-hidden rounded-[12px] border border-[#E3E3E3] shadow-[0_0_8px_rgba(108,140,255,0.08)]">
               <video
                 src="/curtain-video/curtain-visuals-ouput.mp4"
                 autoPlay
