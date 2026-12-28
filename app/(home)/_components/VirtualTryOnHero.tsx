@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const VirtualTryOnHero = () => {
   return (
-    <section className="w-full bg-transparent pt-4 pb-12 font-[family-name:var(--font-nunito)]">
+    <section className="w-full bg-transparent pt-4 pb-6 md:pb-12 font-[family-name:var(--font-nunito)]">
       <div className="max-w-[1387px] mx-auto px-4 sm:px-4 lg:px-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Video Column (right on desktop, top on mobile) */}
