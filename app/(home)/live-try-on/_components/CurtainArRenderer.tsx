@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, useImperativeHandle, forwardRef } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useImperativeHandle,
+  forwardRef,
+} from "react";
 import { QuadCorners, renderPerspectiveQuad } from "@/lib/ar-perspective";
 
 export interface CurtainArRendererHandle {
@@ -14,162 +20,192 @@ interface CurtainArRendererProps {
   corners: QuadCorners;
   opacity: number;
   category: "curtains" | "sheers" | "rollers";
-  pleatsCount?: number;
 }
 
-const CurtainArRenderer = forwardRef<CurtainArRendererHandle, CurtainArRendererProps>(
-  function CurtainArRenderer(
-    {
-      videoElement,
-      fallbackImageUrl,
-      curtainImageUrl,
-      corners,
-      opacity,
-      category,
-    },
-    ref
-  ) {
-    const canvasRef = useRef<HTMLCanvasElement>(null);
-    const curtainImageRef = useRef<HTMLImageElement | null>(null);
-    const fallbackImageRef = useRef<HTMLImageElement | null>(null);
-    const [imageLoaded, setImageLoaded] = useState(false);
+const CurtainArRenderer = forwardRef<
+  CurtainArRendererHandle,
+  CurtainArRendererProps
+>(function CurtainArRenderer(
+  {
+    videoElement,
+    fallbackImageUrl,
+    curtainImageUrl,
+    corners,
+    opacity,
+    category,
+  },
+  ref
+) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const curtainImageRef = useRef<HTMLImageElement | null>(null);
+  const fallbackImageRef = useRef<HTMLImageElement | null>(null);
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+  const imageLoaded = loadedUrl === curtainImageUrl;
 
-    // Preload curtain texture image
-    useEffect(() => {
-      if (!curtainImageUrl) return;
-      setImageLoaded(false);
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.src = curtainImageUrl;
-      img.onload = () => {
-        curtainImageRef.current = img;
-        setImageLoaded(true);
-      };
-      img.onerror = () => {
-        // Fallback to soft curtain image if url fails
-        img.src = "/Soft.png";
-      };
-    }, [curtainImageUrl]);
+  // Preload curtain texture image
+  useEffect(() => {
+    if (!curtainImageUrl) return;
+    let isCancelled = false;
 
-    // Preload fallback room image if provided
-    useEffect(() => {
-      if (!fallbackImageUrl) return;
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.src = fallbackImageUrl;
-      img.onload = () => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      if (isCancelled) return;
+      curtainImageRef.current = img;
+      setLoadedUrl(curtainImageUrl);
+    };
+    img.onerror = () => {
+      if (isCancelled) return;
+      img.onerror = null;
+      img.src = "/Soft.png";
+    };
+    img.src = curtainImageUrl;
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [curtainImageUrl]);
+
+  // Preload fallback room image if provided
+  useEffect(() => {
+    if (!fallbackImageUrl) {
+      fallbackImageRef.current = null;
+      return;
+    }
+    let isCancelled = false;
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      if (!isCancelled) {
         fallbackImageRef.current = img;
-      };
-    }, [fallbackImageUrl]);
+      }
+    };
+    img.src = fallbackImageUrl;
 
-    // Expose snapshot capture
-    useImperativeHandle(ref, () => ({
-      captureSnapshot: () => {
-        const canvas = canvasRef.current;
-        if (!canvas) return null;
+    return () => {
+      isCancelled = true;
+    };
+  }, [fallbackImageUrl]);
 
-        // Render full snapshot onto an offscreen canvas with watermark
-        const snapshotCanvas = document.createElement("canvas");
-        snapshotCanvas.width = canvas.width;
-        snapshotCanvas.height = canvas.height;
-        const snapCtx = snapshotCanvas.getContext("2d");
-        if (!snapCtx) return null;
-
-        // Draw live canvas content
-        snapCtx.drawImage(canvas, 0, 0);
-
-        // Draw Brand Watermark Badge (bottom right)
-        snapCtx.save();
-        const watermarkText = "Curtain AI • Live Room Preview";
-        snapCtx.font = "bold 18px sans-serif";
-        const textWidth = snapCtx.measureText(watermarkText).width;
-        const badgeX = snapshotCanvas.width - textWidth - 40;
-        const badgeY = snapshotCanvas.height - 45;
-
-        snapCtx.fillStyle = "rgba(0, 70, 66, 0.85)";
-        snapCtx.beginPath();
-        snapCtx.roundRect(badgeX - 12, badgeY - 24, textWidth + 24, 34, 8);
-        snapCtx.fill();
-
-        snapCtx.fillStyle = "#ffffff";
-        snapCtx.fillText(watermarkText, badgeX, badgeY);
-        snapCtx.restore();
-
-        return snapshotCanvas.toDataURL("image/jpeg", 0.95);
-      },
-    }));
-
-    // Animation render loop
-    useEffect(() => {
-      let animId: number;
+  // Expose snapshot capture
+  useImperativeHandle(ref, () => ({
+    captureSnapshot: () => {
       const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+      if (!canvas) return null;
 
-      const renderFrame = () => {
-        const rect = canvas.getBoundingClientRect();
-        if (canvas.width !== rect.width || canvas.height !== rect.height) {
-          canvas.width = rect.width;
-          canvas.height = rect.height;
+      const snapshotCanvas = document.createElement("canvas");
+      snapshotCanvas.width = canvas.width;
+      snapshotCanvas.height = canvas.height;
+      const snapCtx = snapshotCanvas.getContext("2d");
+      if (!snapCtx) return null;
+
+      // Draw live canvas content
+      snapCtx.drawImage(canvas, 0, 0);
+
+      // Draw Brand Watermark Badge (bottom right)
+      snapCtx.save();
+      const watermarkText = "Curtain AI • Live Room Preview";
+      snapCtx.font = "600 18px sans-serif";
+      const textWidth = snapCtx.measureText(watermarkText).width;
+      const badgeX = snapshotCanvas.width - textWidth - 40;
+      const badgeY = snapshotCanvas.height - 45;
+
+      const badgeGradient = snapCtx.createLinearGradient(
+        badgeX - 12,
+        badgeY - 24,
+        badgeX + textWidth + 12,
+        badgeY + 10
+      );
+      badgeGradient.addColorStop(0, "rgba(108, 140, 255, 0.92)");
+      badgeGradient.addColorStop(1, "rgba(206, 111, 255, 0.92)");
+
+      snapCtx.fillStyle = badgeGradient;
+      snapCtx.beginPath();
+      snapCtx.roundRect(badgeX - 12, badgeY - 24, textWidth + 24, 34, 10);
+      snapCtx.fill();
+
+      snapCtx.fillStyle = "#ffffff";
+      snapCtx.fillText(watermarkText, badgeX, badgeY);
+      snapCtx.restore();
+
+      return snapshotCanvas.toDataURL("image/jpeg", 0.95);
+    },
+  }));
+
+  // Animation render loop
+  useEffect(() => {
+    let animId: number;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const renderFrame = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (canvas.width !== rect.width || canvas.height !== rect.height) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // 1. Draw Video Frame (or Fallback Photo)
+      if (videoElement && videoElement.readyState >= 2) {
+        ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
+      } else if (fallbackImageRef.current) {
+        ctx.drawImage(
+          fallbackImageRef.current,
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        );
+      }
+
+      // 2. Draw Curtain Overlay onto the 4 corners
+      if (curtainImageRef.current && imageLoaded) {
+        ctx.save();
+
+        if (category === "sheers") {
+          ctx.globalCompositeOperation = "source-over";
         }
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        renderPerspectiveQuad(
+          ctx,
+          curtainImageRef.current,
+          corners,
+          12,
+          opacity
+        );
 
-        // 1. Draw Video Frame (or Fallback Photo)
-        if (videoElement && videoElement.readyState >= 2) {
-          ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
-        } else if (fallbackImageRef.current) {
-          ctx.drawImage(fallbackImageRef.current, 0, 0, canvas.width, canvas.height);
-        }
+        // Subtle curtain rod shadow on top of window
+        const { topLeft: tl, topRight: tr } = corners;
+        ctx.beginPath();
+        ctx.moveTo(tl.x, tl.y);
+        ctx.lineTo(tr.x, tr.y);
+        ctx.strokeStyle = "rgba(0,0,0,0.35)";
+        ctx.lineWidth = 4;
+        ctx.stroke();
 
-        // 2. Draw Curtain Overlay onto the 4 corners
-        if (curtainImageRef.current && imageLoaded) {
-          ctx.save();
+        ctx.restore();
+      }
 
-          // If sheer, use multiply/overlay blend to allow natural room light
-          if (category === "sheers") {
-            ctx.globalCompositeOperation = "source-over";
-          }
+      animId = requestAnimationFrame(renderFrame);
+    };
 
-          // Render perspective transformed curtain
-          renderPerspectiveQuad(
-            ctx,
-            curtainImageRef.current,
-            corners,
-            12, // Subdivisions for smooth curve & perspective
-            opacity
-          );
+    renderFrame();
 
-          // Subtle curtain rod shadow on top of window
-          const { topLeft: tl, topRight: tr } = corners;
-          ctx.beginPath();
-          ctx.moveTo(tl.x, tl.y);
-          ctx.lineTo(tr.x, tr.y);
-          ctx.strokeStyle = "rgba(0,0,0,0.35)";
-          ctx.lineWidth = 4;
-          ctx.stroke();
+    return () => {
+      cancelAnimationFrame(animId);
+    };
+  }, [videoElement, corners, opacity, category, imageLoaded]);
 
-          ctx.restore();
-        }
-
-        animId = requestAnimationFrame(renderFrame);
-      };
-
-      renderFrame();
-
-      return () => {
-        cancelAnimationFrame(animId);
-      };
-    }, [videoElement, corners, opacity, category, imageLoaded]);
-
-    return (
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none z-0 object-cover"
-      />
-    );
-  }
-);
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none z-0 object-cover"
+    />
+  );
+});
 
 export default CurtainArRenderer;

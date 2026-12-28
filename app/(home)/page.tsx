@@ -6,6 +6,7 @@ import BeforeAfterSection from "./_components/BeforeAfterSection";
 import HowItWorksSection from "./_components/HowItWorksSection";
 import HeroSection from "./_components/HeroSection";
 import FinishingTouchSection from "./_components/FinishingTouchSection";
+import VirtualTryOnHero from "./_components/VirtualTryOnHero";
 import RealSupportSection from "./_components/RealSupportSection";
 
 
@@ -63,6 +64,7 @@ export default function page() {
         <OurCollectionSection />
 
         {/* <FinishingTouchSection />  */}
+        <VirtualTryOnHero />
         <RealSupportSection />
         <FaqSection />
         {/* <WhyCurtainzSection /> */}
