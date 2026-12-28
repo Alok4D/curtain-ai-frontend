@@ -2,12 +2,12 @@ import Link from "next/link";
 
 const VirtualTryOnHero = () => {
   return (
-    <section className="bg-transparent py-16 sm:py-24 font-[family-name:var(--font-nunito)]">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Video Column (lg spans 7/12) */}
-          <div className="lg:col-span-7 flex justify-center lg:justify-start">
-            <div className="relative aspect-[3/2] w-full max-w-xl lg:max-w-3xl overflow-hidden rounded-[12px] border border-[#E3E3E3] shadow-[0_0_8px_rgba(108,140,255,0.08)]">
+    <section className="w-full bg-transparent pt-4 pb-12 font-[family-name:var(--font-nunito)]">
+      <div className="max-w-[1387px] mx-auto px-4 sm:px-4 lg:px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Video Column (right on desktop, top on mobile) */}
+          <div className="order-1 lg:order-2 lg:col-span-7 flex justify-center lg:justify-end">
+            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[12px] border border-[#E3E3E3] shadow-[0_0_8px_rgba(108,140,255,0.08)]">
               <video
                 src="/curtain-video/curtain-visuals-ouput.mp4"
                 autoPlay
@@ -19,8 +19,8 @@ const VirtualTryOnHero = () => {
             </div>
           </div>
 
-          {/* Text Content Column (lg spans 5/12) */}
-          <div className="lg:col-span-5 flex flex-col items-center text-center justify-center space-y-6">
+          {/* Text Content Column (left on desktop, below video on mobile) */}
+          <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col items-center text-center justify-center space-y-6">
             <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.03em] text-[#1F2937] leading-[1.3]">
               Virtual Try-On
             </h2>
